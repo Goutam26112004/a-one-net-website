@@ -170,12 +170,29 @@
     var areas = getAreas();
     var speeds = plans.map(function (p) { return p.speedNum; }).filter(function (n) { return isFinite(n) && n > 0; });
     var prices = plans.map(function (p) { return Number(p.price); }).filter(function (n) { return isFinite(n) && n > 0; });
+    var cheapest = null;
+    plans.forEach(function (p) { var n = Number(p.price); if (isFinite(n) && n > 0 && (!cheapest || n < Number(cheapest.price))) { cheapest = p; } });
+
+    function telHref(value) { var d = value.replace(/[^\d+]/g, ''); return (d.replace(/\D/g, '').length >= 5 && /[1-9]/.test(d)) ? 'tel:' + d : null; }
 
     all('[data-bind]').forEach(function (el) {
       var kind = el.getAttribute('data-bind');
       var isLink = el.tagName === 'A';
 
-      if (kind === 'phone') {
+      if (kind === 'phone-link') {
+        setHolder(el, !!phone);
+        var th = phone ? telHref(phone) : null;
+        if (th) { el.setAttribute('href', th); } else { el.removeAttribute('href'); }
+      } else if (kind === 'email-link') {
+        setHolder(el, !!email);
+        if (email && /^[^\s@<>"']+@[^\s@<>"']+$/.test(email)) { el.setAttribute('href', 'mailto:' + email); } else { el.removeAttribute('href'); }
+      } else if (kind === 'minplanname') {
+        if (cheapest) { el.textContent = cheapest.name; }
+      } else if (kind === 'minplandata') {
+        if (cheapest) { el.textContent = cheapest.data; }
+      } else if (kind === 'minplanvalidity') {
+        if (cheapest) { el.textContent = cheapest.validity || '\u2013'; }
+      } else if (kind === 'phone') {
         setHolder(el, !!phone);
         if (!phone) { return; }
         el.textContent = phone;
@@ -217,14 +234,12 @@
   /* ---------- plans ---------- */
 
   function planCard(plan, maxSpeed) {
-    var pct = (isFinite(plan.speedNum) && maxSpeed > 0) ? Math.max(8, Math.round(plan.speedNum / maxSpeed * 100)) : 0;
     var features = plan.features.map(function (f) { return '<li>' + icon('check') + '<span>' + esc(f) + '</span></li>'; }).join('');
     var href = 'contact.html?plan=' + encodeURIComponent(plan.name);
     return '' +
       '<article class="plan reveal' + (plan.popular ? ' plan--popular' : '') + '">' +
         '<div class="plan__top"><h3 class="plan__name">' + esc(plan.name) + '</h3>' + (plan.popular ? '<span class="plan__badge">Most Popular</span>' : '') + '</div>' +
         '<p class="plan__speed"><span class="plan__speed-num">' + esc(plan.speed) + '</span><span class="plan__speed-unit">Mbps</span></p>' +
-        (pct ? '<div class="plan__meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : '') +
         '<p class="plan__price"><strong>' + esc(formatPrice(plan.price)) + '</strong>' + (plan.validity ? '<span>/ ' + esc(plan.validity) + '</span>' : '') + '</p>' +
         '<dl class="plan__meta">' +
           '<div><dt>Data</dt><dd>' + esc(plan.data) + '</dd></div>' +
@@ -280,35 +295,60 @@
     }).join('');
   }
 
-  /* ---------- hero gauge: scale, needle and count-up all come from the top plan speed ---------- */
+  /* ---------- speed-test gauge: scale and needle come from the top plan speed ---------- */
 
   function renderGauge() {
     var svg = doc.querySelector('svg.gauge');
     if (!svg) { return; }
     var speeds = getPlans().map(function (p) { return p.speedNum; }).filter(function (n) { return isFinite(n) && n > 0; });
     var max = speeds.length ? Math.max.apply(null, speeds) : 500;
-    var unit = max >= 250 ? 100 : 20;
+    var unit = max >= 250 ? 100 : (max >= 60 ? 20 : 10);
     var scaleMax = Math.max(unit, Math.ceil(max * 1.2 / unit) * unit);
     var frac = Math.min(1, max / scaleMax);
     svg.style.setProperty('--f', frac.toFixed(3));
     all('[data-tick]', svg).forEach(function (t) {
-      t.textContent = String(Math.round(scaleMax * Number(t.getAttribute('data-tick')) / 6));
+      t.textContent = String(Math.round(scaleMax * Number(t.getAttribute('data-tick'))));
     });
-    var value = svg.querySelector('.g-value');
-    if (!value || prefersReducedMotion) { return; }
-    var start = null;
-    var shown = String(max);
-    value.textContent = '0';
-    function step(ts) {
-      if (start === null) { start = ts; }
-      var t = Math.min(1, (ts - start) / 1500);
-      var eased = 1 - Math.pow(1 - t, 3);
-      value.textContent = t < 1 ? String(Math.round(max * eased)) : shown;
-      if (t < 1) { window.requestAnimationFrame(step); }
-    }
-    window.requestAnimationFrame(step);
-    // Safety net: never leave a partial number on screen.
-    window.setTimeout(function () { value.textContent = shown; }, 2600);
+  }
+
+  /* ---------- number count-up (hero speed card and gauge readout), once ---------- */
+
+  function renderCountups() {
+    if (prefersReducedMotion) { return; }
+    all('[data-countup]').forEach(function (el) {
+      var target = parseInt(String(el.textContent).replace(/[^\d]/g, ''), 10);
+      if (!isFinite(target) || target <= 0) { return; }
+      var start = null;
+      el.textContent = '0';
+      function step(ts) {
+        if (start === null) { start = ts; }
+        var t = Math.min(1, (ts - start) / 1400);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = t < 1 ? String(Math.round(target * eased)) : String(target);
+        if (t < 1) { window.requestAnimationFrame(step); }
+      }
+      window.requestAnimationFrame(step);
+      window.setTimeout(function () { el.textContent = String(target); }, 2400);
+    });
+  }
+
+  /* ---------- plans hero: speed-tier bars built from the config plans ---------- */
+
+  function renderPlanBars() {
+    var wrap = doc.querySelector('[data-plan-bars]');
+    if (!wrap) { return; }
+    var plans = getPlans();
+    var speeds = plans.map(function (p) { return p.speedNum; }).filter(function (n) { return isFinite(n) && n > 0; });
+    if (!speeds.length) { wrap.innerHTML = ''; return; }
+    var max = Math.max.apply(null, speeds);
+    var shown = plans.slice(0, 8);
+    wrap.innerHTML = shown.map(function (p) {
+      var h = (isFinite(p.speedNum) && p.speedNum > 0) ? Math.max(12, Math.round(p.speedNum / max * 148)) : 12;
+      return '<div class="tier' + (p.popular ? ' is-pop' : '') + '">' +
+        '<span class="tier__val">' + esc(p.speed) + '</span>' +
+        '<span class="tier__bar" style="height:' + h + 'px"></span>' +
+        '<span class="tier__label">' + esc(p.name) + '</span></div>';
+    }).join('');
   }
 
   function renderPlanSelect() {
@@ -422,24 +462,25 @@
     var ok = isUsableUrl(cfg.speedTestUrl);
     var url = text(cfg.speedTestUrl);
 
+    if (note) { note.hidden = true; }
+
     if (ok) {
       links.forEach(function (a) {
         a.setAttribute('href', url);
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');
       });
-      if (note) { note.hidden = true; }
     } else {
-      if (note) { note.hidden = false; }
-      if (note) {
-        links.forEach(function (a) {
-          a.addEventListener('click', function (e) {
-            e.preventDefault();
+      // The placeholder notice appears only after the visitor clicks, never by default.
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (note) {
             note.hidden = false;
             if (typeof note.scrollIntoView === 'function') { note.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' }); }
-          });
+          }
         });
-      }
+      });
     }
   }
 
@@ -565,13 +606,27 @@
       clearInvalid();
       if (errorBox) { errorBox.hidden = true; }
       if (statusText) { statusText.textContent = 'Thank you, ' + name + '. Your enquiry has been submitted. Our team will contact you on ' + phone + ' as soon as possible.'; }
+      form.hidden = true;
       status.hidden = false;
       form.reset();
+      if (typeof status.scrollIntoView === 'function') { status.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' }); }
+      var reset = byId('formReset');
+      if (reset) { reset.focus(); }
     });
+
+    var resetBtn = byId('formReset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        status.hidden = true;
+        form.hidden = false;
+        if (errorBox) { errorBox.hidden = true; }
+        clearInvalid();
+        if (nameField) { nameField.focus(); }
+      });
+    }
 
     form.addEventListener('input', function (e) {
       if (e.target && e.target.removeAttribute) { e.target.removeAttribute('aria-invalid'); }
-      status.hidden = true;
       if (errorBox) { errorBox.hidden = true; }
     });
   }
@@ -770,7 +825,9 @@
     safely(bindDetails);
     safely(renderPlans);
     safely(renderCompare);
+    safely(renderPlanBars);
     safely(renderGauge);
+    safely(renderCountups);
     safely(renderPlanSelect);
     safely(renderAreas);
     safely(setupSpeedTest);
