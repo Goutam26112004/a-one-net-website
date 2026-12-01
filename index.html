@@ -1,639 +1,291 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A-One-Net | Fast, Reliable Home Internet</title>
-<meta name="description" content="A-One-Net delivers fast, reliable home broadband with truly unlimited data, low latency, quick installation and friendly local support. Explore plans, check coverage and get connected.">
-<meta name="theme-color" content="#0a2540">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYTI1NDAiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTQgMzBhMjYgMjYgMCAwIDEgMzYgMCIvPjxwYXRoIGQ9Ik0yMSAzOGExNiAxNiAwIDAgMSAyMiAwIi8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNDciIHI9IjQuNSIgZmlsbD0iIzE4YzFlOCIvPjwvc3ZnPg==">
-
-<!--
-  ==========================================================================
-  A-ONE-NET SITE SETTINGS  (EDIT ONLY THIS BLOCK TO CHANGE THE WEBSITE)
-  ==========================================================================
-  Every changeable detail lives in the script below. Change the values
-  between the quotes and save. Nothing else in the site needs editing.
-  Keep the commas, quotes and brackets exactly as they are.
-  ==========================================================================
--->
-<script>
-window.A1N_CONFIG = { // Master settings object. Every section of the site reads from here.
-
-  loginUrl: "PUT-YOUR-LOGIN-URL-HERE", // Customer login page shown inside the Sign In pop-up. Use a full https address, or a path on this site such as /login/ or login.php. Plain http addresses do not work on an https site.
-  speedTestUrl: "PUT-YOUR-SPEED-TEST-URL-HERE", // Speed test page opened by the Test Your Speed button. Use a full https address, or a path on this site such as /speed/.
-
-  supportPhone: "+91 00000 00000", // Support phone number shown in Support, Contact and Footer. Replace with your real number.
-  supportEmail: "your-support-email-here", // Support email address. Must contain an @ sign to become a clickable link.
-  supportHours: "Mon to Sat, 9:00 AM to 8:00 PM", // Support timings shown beside the phone and email details.
-
-  officeAddress: [ // Office address, one line per entry. Add or remove lines as needed.
-    "A-One-Net Experience Centre", // Address line 1 (placeholder).
-    "Street Name, Locality Name", // Address line 2 (placeholder).
-    "City Name, State Name 000000" // Address line 3 (placeholder).
-  ], // End of the office address lines.
-
-  plans: [ // Broadband plans. Add, remove or reorder plans freely. Set popular to true on exactly one plan.
-    { // Plan 1
-      name: "Basic", // Plan name shown on the card.
-      speed: 30, // Download speed in Mbps (number only).
-      data: "Unlimited", // Data allowance text.
-      validity: "30 days", // Plan validity text.
-      price: 499, // Price in Indian Rupees (number only, no symbol).
-      popular: false, // Set true to show the Most Popular badge on this plan.
-      features: ["Great for 1 to 3 devices", "Smooth HD streaming", "Wi-Fi router support"] // Short bullet points on the card.
-    }, // End of plan 1
-    { // Plan 2
-      name: "Lite", // Plan name shown on the card.
-      speed: 50, // Download speed in Mbps (number only).
-      data: "Unlimited", // Data allowance text.
-      validity: "30 days", // Plan validity text.
-      price: 649, // Price in Indian Rupees (number only, no symbol).
-      popular: false, // Set true to show the Most Popular badge on this plan.
-      features: ["Great for 3 to 5 devices", "Video calls and online classes", "Wi-Fi router support"] // Short bullet points on the card.
-    }, // End of plan 2
-    { // Plan 3
-      name: "Plus", // Plan name shown on the card.
-      speed: 100, // Download speed in Mbps (number only).
-      data: "Unlimited", // Data allowance text.
-      validity: "30 days", // Plan validity text.
-      price: 849, // Price in Indian Rupees (number only, no symbol).
-      popular: true, // Set true to show the Most Popular badge on this plan.
-      features: ["Great for 5 to 8 devices", "4K streaming without buffering", "Priority installation"] // Short bullet points on the card.
-    }, // End of plan 3
-    { // Plan 4
-      name: "Turbo", // Plan name shown on the card.
-      speed: 200, // Download speed in Mbps (number only).
-      data: "Unlimited", // Data allowance text.
-      validity: "30 days", // Plan validity text.
-      price: 1099, // Price in Indian Rupees (number only, no symbol).
-      popular: false, // Set true to show the Most Popular badge on this plan.
-      features: ["Built for gamers and creators", "Very low latency", "Fast cloud backups"] // Short bullet points on the card.
-    }, // End of plan 4
-    { // Plan 5
-      name: "Ultra", // Plan name shown on the card.
-      speed: 500, // Download speed in Mbps (number only).
-      data: "Unlimited", // Data allowance text.
-      validity: "30 days", // Plan validity text.
-      price: 1799, // Price in Indian Rupees (number only, no symbol).
-      popular: false, // Set true to show the Most Popular badge on this plan.
-      features: ["Ideal for large homes", "10+ devices at full speed", "Priority support line"] // Short bullet points on the card.
-    } // End of plan 5
-  ], // End of the plans list.
-
-  coverageAreas: [ // Service areas listed in the Coverage section. Replace with your real area names.
-    "Area One", // Placeholder area name 1.
-    "Area Two", // Placeholder area name 2.
-    "Green Park Layout", // Placeholder area name 3.
-    "Sector A", // Placeholder area name 4.
-    "Sector B", // Placeholder area name 5.
-    "Lakeview Colony", // Placeholder area name 6.
-    "Central Market Zone", // Placeholder area name 7.
-    "Riverside Enclave", // Placeholder area name 8.
-    "Station Road Block", // Placeholder area name 9.
-    "Hillcrest Heights" // Placeholder area name 10.
-  ] // End of the coverage area list.
-
-}; // End of settings. Do not edit below this line unless you are changing the page design.
-</script>
-<!-- ==================== END OF A-ONE-NET SITE SETTINGS ==================== -->
-
+<meta name="description" content="A-One-Net brings fast, reliable home broadband with unlimited data plans, quick installation and friendly support. Compare plans, check coverage and get connected.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22%68ttp%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%232150e8%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8.5%2024.5%2016%207l7.5%2017.5%22%2F%3E%3Cpath%20d%3D%22M6%2018.5h12.6%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2223.3%22%20cy%3D%2218.5%22%20r%3D%222.25%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E">
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=window.localStorage.getItem('a1n-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}d.setAttribute('data-theme',t);})();</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 24 24"><path d="M4.75 12.75 9.5 17.25 19.25 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15M6 10.5l6-6 6 6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6.5 9.25 12 14.75l5.5-5.5"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.25 6.5 14.75 12l-5.5 5.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.4 15.4 4.6 4.6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 20a7.25 7.25 0 0 1 14.5 0"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.75V4.5M12 19.5v1.75M2.75 12H4.5M19.5 12h1.75M5.46 5.46 6.7 6.7M17.3 17.3l1.24 1.24M5.46 18.54 6.7 17.3M17.3 6.7l1.24-1.24"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.9 14.6A8.25 8.25 0 0 1 9.4 4.1a8.25 8.25 0 1 0 10.5 10.5z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5l-8 8M18 13.5v4.25a1.75 1.75 0 0 1-1.75 1.75h-10A1.75 1.75 0 0 1 4.5 17.75v-10A1.75 1.75 0 0 1 6.25 6h4.25"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 11v5.25"/><circle cx="12" cy="7.9" r="1.05" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 7.5v5.25"/><circle cx="12" cy="16.1" r="1.05" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.25 2.75 5.5 13.25h6l-.75 8 7.75-10.5h-6z" fill="currentColor" stroke="none"/><path d="M13.25 2.75 5.5 13.25h6l-.75 8 7.75-10.5h-6z"/></symbol><symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-1.85-2.45-3.55-3.75-5.3-3.75a3.75 3.75 0 0 0 0 7.5c1.75 0 3.45-1.3 5.3-3.75zm0 0c1.85 2.45 3.55 3.75 5.3 3.75a3.75 3.75 0 0 0 0-7.5c-1.75 0-3.45 1.3-5.3 3.75z" fill="currentColor" stroke="none"/><path d="M12 12c-1.85-2.45-3.55-3.75-5.3-3.75a3.75 3.75 0 0 0 0 7.5c1.75 0 3.45-1.3 5.3-3.75zm0 0c1.85 2.45 3.55 3.75 5.3 3.75a3.75 3.75 0 0 0 0-7.5c-1.75 0-3.45 1.3-5.3 3.75z"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.86 17.63A8.25 8.25 0 1 1 19.14 17.63z" fill="currentColor" stroke="none"/><path d="M4.86 17.63A8.25 8.25 0 1 1 19.14 17.63"/><path d="m12 13.5 3.5-4.25"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M8 7.25h8a4.75 4.75 0 0 1 4.75 4.75v2.6a2.9 2.9 0 0 1-5.05 1.95l-1.2-1.3h-5l-1.2 1.3A2.9 2.9 0 0 1 3.25 14.6V12A4.75 4.75 0 0 1 8 7.25z" fill="currentColor" stroke="none"/><path d="M8 7.25h8a4.75 4.75 0 0 1 4.75 4.75v2.6a2.9 2.9 0 0 1-5.05 1.95l-1.2-1.3h-5l-1.2 1.3A2.9 2.9 0 0 1 3.25 14.6V12A4.75 4.75 0 0 1 8 7.25z"/><path d="M8.25 10.25v3.5M6.5 12H10"/><circle cx="15.25" cy="11" r="1" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="17.25" cy="13" r="1" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M19.55 6.93A5 5 0 0 1 12.93 13.55L6.99 19.49A1.75 1.75 0 0 1 4.51 17.01L10.45 11.08A5 5 0 0 1 17.08 4.45L14.47 7.06A1.75 1.75 0 0 0 16.94 9.53Z" fill="currentColor" stroke="none"/><path d="M19.55 6.93A5 5 0 0 1 12.93 13.55L6.99 19.49A1.75 1.75 0 0 1 4.51 17.01L10.45 11.08A5 5 0 0 1 17.08 4.45L14.47 7.06A1.75 1.75 0 0 0 16.94 9.53Z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3.75 7.75a2.5 2.5 0 0 1 2.5-2.5h11.5a2.5 2.5 0 0 1 2.5 2.5v2H3.75z" fill="currentColor" stroke="none"/><rect x="3.75" y="5.25" width="16.5" height="15" rx="2.5"/><path d="M3.75 9.75h16.5M8 3.25v4M16 3.25v4"/><circle cx="8" cy="13.5" r="0.95" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="12" cy="13.5" r="0.95" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="16" cy="13.5" r="0.95" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="8" cy="16.75" r="0.95" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="12" cy="16.75" r="0.95" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.25 13.75h1.5A1.25 1.25 0 0 1 7 15v3a1.25 1.25 0 0 1-1.25 1.25h-.25A1.25 1.25 0 0 1 4.25 18zM19.75 13.75h-1.5A1.25 1.25 0 0 0 17 15v3a1.25 1.25 0 0 0 1.25 1.25h.25a1.25 1.25 0 0 0 1.25-1.25z" fill="currentColor" stroke="none"/><path d="M4.25 14.5V12a7.75 7.75 0 0 1 15.5 0v2.5"/><path d="M4.25 13.75h1.5A1.25 1.25 0 0 1 7 15v3a1.25 1.25 0 0 1-1.25 1.25h-.25A1.25 1.25 0 0 1 4.25 18zM19.75 13.75h-1.5A1.25 1.25 0 0 0 17 15v3a1.25 1.25 0 0 0 1.25 1.25h.25a1.25 1.25 0 0 0 1.25-1.25z"/><path d="M19.25 19c-.4 1.3-1.9 2.25-4 2.25H13.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 4.75h12A2.25 2.25 0 0 1 20.25 7v7.5A2.25 2.25 0 0 1 18 16.75h-7.25L6.5 20.25v-3.5H6A2.25 2.25 0 0 1 3.75 14.5V7A2.25 2.25 0 0 1 6 4.75z" fill="currentColor" stroke="none"/><path d="M6 4.75h12A2.25 2.25 0 0 1 20.25 7v7.5A2.25 2.25 0 0 1 18 16.75h-7.25L6.5 20.25v-3.5H6A2.25 2.25 0 0 1 3.75 14.5V7A2.25 2.25 0 0 1 6 4.75z"/><path d="M8 9.5h8M8 12.75h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.25 19 5.9v5.35c0 4.45-2.95 7.9-7 9.5-4.05-1.6-7-5.05-7-9.5V5.9z" fill="currentColor" stroke="none"/><path d="M12 3.25 19 5.9v5.35c0 4.45-2.95 7.9-7 9.5-4.05-1.6-7-5.05-7-9.5V5.9z"/><path d="m8.9 12.1 2.2 2.2 4.1-4.3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-11.25a6.5 6.5 0 0 1 13 0C18.5 15.5 12 21 12 21z" fill="currentColor" stroke="none"/><path d="M12 21s-6.5-5.5-6.5-11.25a6.5 6.5 0 0 1 13 0C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="9.75" r="2.4"/></symbol><symbol id="i-tower" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="1.6"/><path d="M11.1 10.1 8 20.75M12.9 10.1l3.1 10.65M9.15 16.75h5.7"/><path d="M9 5.5a4.25 4.25 0 0 0 0 6M15 5.5a4.25 4.25 0 0 1 0 6M6.6 3.1a7.65 7.65 0 0 0 0 10.8M17.4 3.1a7.65 7.65 0 0 1 0 10.8"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.75h2.9l1.7 4.25-2.25 1.5a11.25 11.25 0 0 0 6.65 6.65l1.5-2.25 4.25 1.7v2.9a2 2 0 0 1-2.1 2A16 16 0 0 1 3.5 5.85a2 2 0 0 1 2-2.1z" fill="currentColor" stroke="none"/><path d="M5.5 3.75h2.9l1.7 4.25-2.25 1.5a11.25 11.25 0 0 0 6.65 6.65l1.5-2.25 4.25 1.7v2.9a2 2 0 0 1-2.1 2A16 16 0 0 1 3.5 5.85a2 2 0 0 1 2-2.1z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M5.75 5.25h12.5a2.5 2.5 0 0 1 2.5 2.5v8.5a2.5 2.5 0 0 1-2.5 2.5H5.75a2.5 2.5 0 0 1-2.5-2.5v-8.5a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" stroke="none"/><rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2.5"/><path d="m4 7.5 8 5.75 8-5.75"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.25a8.75 8.75 0 1 1 0 17.5 8.75 8.75 0 0 1 0-17.5z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.75"/><path d="M12 7.25V12l3.25 2"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M9 16.25a4.25 4.25 0 0 1 6 0M5.81 13.06a8.75 8.75 0 0 1 12.38 0M2.63 9.88a13.25 13.25 0 0 1 18.74 0"/><circle cx="12" cy="19.25" r="1.25" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-router" viewBox="0 0 24 24"><path d="M5.25 12.75h13.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5.25a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" fill="currentColor" stroke="none"/><rect x="3.25" y="12.75" width="17.5" height="7" rx="2"/><path d="M13.5 16.25h3.25"/><path d="M9.88 7.38a3 3 0 0 1 4.24 0M7.93 5.43a5.75 5.75 0 0 1 8.14 0M12 9.75v3"/><circle cx="7" cy="16.25" r="1" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="9.75" cy="16.25" r="1" fill="currentColor" fill-opacity="1" stroke="none"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5.75 8.9 12 3.9l6.25 5v9.85a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor" stroke="none"/><path d="M3.75 10.5 12 3.75l8.25 6.75"/><path d="M5.75 9v9.75a1.5 1.5 0 0 0 1.5 1.5h9.5a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 20.25v-5a2 2 0 0 1 4 0v5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.75 5.25v5.6a2 2 0 0 0 .6 1.42l7.9 7.9a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83l-7.9-7.9a2 2 0 0 0-1.42-.6h-5.6a1.5 1.5 0 0 0-1.5 1.5z" fill="currentColor" stroke="none"/><path d="M3.75 5.25v5.6a2 2 0 0 0 .6 1.42l7.9 7.9a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83l-7.9-7.9a2 2 0 0 0-1.42-.6h-5.6a1.5 1.5 0 0 0-1.5 1.5z"/><circle cx="8.25" cy="8.25" r="1.5"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6.5 4.25h11M6.5 8.5h11M6.5 4.25H10c2.75 0 4.5 1.7 4.5 4.25s-1.75 4.25-4.5 4.25H6.5l8 7.25"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10.25h10a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18v-5.5A2.25 2.25 0 0 1 7 10.25z" fill="currentColor" stroke="none"/><rect x="4.75" y="10.25" width="14.5" height="10" rx="2.25"/><path d="M8 10.25v-2.5a4 4 0 0 1 8 0v2.5M12 14.25v2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M20.25 3.75 10.6 13.4M20.25 3.75l-6 16.5-3.65-6.85-6.85-3.65z"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.75" y="4.75" width="18.5" height="12" rx="2"/><path d="M8.5 20h7M12 16.75V20"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 15.5V7a1.75 1.75 0 0 1 1.75-1.75h10.5A1.75 1.75 0 0 1 19 7v8.5"/><path d="M2.75 15.5h18.5v1a2.25 2.25 0 0 1-2.25 2.25H5a2.25 2.25 0 0 1-2.25-2.25z"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.5"/><path d="M10.75 17.75h2.5"/></symbol><symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.25" y="3.25" width="15.5" height="17.5" rx="2.5"/><path d="M10.75 17.5h2.5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h3.75l2.5-6.5 5.5 13 2.5-6.5H21"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.25 10.5 12 15.25l4.75-4.75M5 19.75h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.25v-11M7.25 9 12 4.25 16.75 9M5 19.75h14"/></symbol></defs></svg>
 <a class="skip-link" href="#main">Skip to main content</a>
-
-<!-- ============================ HEADER ============================ -->
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="container header__inner">
-    <a class="logo" href="#home" aria-label="A-One-Net home">
-      <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="14" fill="#0a2540"/>
-        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-          <path d="M14 30a26 26 0 0 1 36 0"/>
-          <path d="M21 38a16 16 0 0 1 22 0"/>
-        </g>
-        <circle cx="32" cy="47" r="4.5" fill="#18c1e8"/>
-      </svg>
-      <span class="logo__text">A-One-Net</span>
-    </a>
-
+    <a class="brand" href="index.html" aria-label="A-One-Net, home page"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="9"/><g class="bm-stroke"><path d="M8.5 24.5 16 7l7.5 17.5"/><path d="M6 18.5h12.6"/></g><circle class="bm-node" cx="23.3" cy="18.5" r="2.25"/></svg><span class="brand__name">A<span class="brand__sep">-</span>One<span class="brand__sep">-</span>Net</span></a>
     <nav class="nav" id="siteNav" aria-label="Main navigation">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="#home">Home</a></li>
-        <li><a class="nav__link" href="#plans">Plans</a></li>
-        <li><a class="nav__link" href="#why">Why A-One-Net</a></li>
-        <li><a class="nav__link" href="#coverage">Coverage</a></li>
-        <li><a class="nav__link" href="#support">Support</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
-      </ul>
+      <ul class="nav__list"><li><a class="nav__link" href="index.html" aria-current="page">Home</a></li><li><a class="nav__link" href="plans.html">Plans</a></li><li><a class="nav__link" href="coverage.html">Coverage</a></li><li><a class="nav__link" href="support.html">Support</a></li><li><a class="nav__link" href="contact.html">Contact</a></li></ul>
     </nav>
-
     <div class="header__actions">
-      <button type="button" class="btn btn-primary btn-signin" id="signInBtn" aria-haspopup="dialog">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-        <span>Sign In</span>
+      <button type="button" class="theme-switch" id="themeToggle" data-theme-toggle role="switch" aria-checked="true" aria-label="Dark mode">
+        <svg class="icon ts-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg><svg class="icon ts-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><span class="theme-switch__knob" aria-hidden="true"></span>
       </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
+      <button type="button" class="btn btn--primary btn--sm btn-signin" id="signInBtn" data-open-login><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg><span>Sign In</span></button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
     </div>
   </div>
 </header>
-
-<main id="main">
-
-<!-- ============================ HERO ============================ -->
-<section class="hero" id="home" aria-labelledby="heroTitle">
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__copy">
       <p class="eyebrow">Fast, reliable home internet</p>
-      <h1 id="heroTitle">High-speed internet for every room, every device, every day.</h1>
-      <p class="hero__lead">A-One-Net brings dependable fibre-grade broadband with truly unlimited data to your doorstep. Stream, work, study and play without buffering, backed by a local team that picks up when you call.</p>
+      <h1 id="hero-title">Internet that keeps up with <span class="accent">everyone at home</span>.</h1>
+      <p class="lead">A-One-Net delivers dependable broadband with unlimited data, quick installation and a support team that answers. Stream, study, work and play without a second thought.</p>
       <div class="hero__cta">
-        <a class="btn btn-accent btn-lg" href="#plans">View Plans</a>
-        <a class="btn btn-outline-light btn-lg" href="#speedtest">Check Speed</a>
+        <a class="btn btn--primary btn--lg" href="plans.html">View Plans <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn--secondary btn--lg" href="coverage.html">Check Coverage</a>
       </div>
-      <ul class="chips" aria-label="Service highlights">
-        <li class="chip"><strong>99.9%</strong><span>Network uptime goal</span></li>
-        <li class="chip"><strong>Low ping</strong><span>Gaming-ready latency</span></li>
-        <li class="chip"><strong>48 hrs</strong><span>Typical installation</span></li>
+      <ul class="ticks">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Unlimited data plans</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Quick installation</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Friendly local support</li>
       </ul>
     </div>
-
-    <div class="hero__art" aria-hidden="true">
-      <svg class="hero-svg" viewBox="0 0 520 460" focusable="false" role="presentation">
-        <defs>
-          <linearGradient id="heroGaugeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#4f8cff"/>
-            <stop offset="1" stop-color="#18c1e8"/>
-          </linearGradient>
-          <linearGradient id="heroHouseGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="1" stop-color="#dbe8ff"/>
-          </linearGradient>
-        </defs>
-
-        <!-- concentric signal rings -->
-        <g class="rings" fill="none" stroke="#ffffff" stroke-width="1.5">
-          <circle class="ring ring--1" cx="260" cy="190" r="150"/>
-          <circle class="ring ring--2" cx="260" cy="190" r="190"/>
-          <circle class="ring ring--3" cx="260" cy="190" r="230"/>
-        </g>
-
-        <!-- speedometer -->
-        <g class="gauge">
-          <path d="M140 190A120 120 0 0 1 380 190" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="16" stroke-linecap="round"/>
-          <path d="M140 190A120 120 0 0 1 344.85 105.15" fill="none" stroke="url(#heroGaugeGrad)" stroke-width="16" stroke-linecap="round"/>
-          <g stroke="#ffffff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round">
-            <line x1="172.0" y1="190.0" x2="158.0" y2="190.0"/>
-            <line x1="170.6" y1="161.0" x2="163.0" y2="158.5"/>
-            <line x1="184.0" y1="134.7" x2="177.5" y2="130.0"/>
-            <line x1="204.7" y1="114.0" x2="200.0" y2="107.5"/>
-            <line x1="231.0" y1="100.6" x2="228.5" y2="93.0"/>
-            <line x1="260.0" y1="102.0" x2="260.0" y2="88.0"/>
-            <line x1="289.0" y1="100.6" x2="291.5" y2="93.0"/>
-            <line x1="315.3" y1="114.0" x2="320.0" y2="107.5"/>
-            <line x1="336.0" y1="134.7" x2="342.5" y2="130.0"/>
-            <line x1="349.4" y1="161.0" x2="357.0" y2="158.5"/>
-            <line x1="348.0" y1="190.0" x2="362.0" y2="190.0"/>
-          </g>
-          <g class="needle">
-            <line x1="260" y1="190" x2="260" y2="96" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-            <line x1="260" y1="190" x2="260" y2="96" stroke="#18c1e8" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <circle cx="260" cy="190" r="12" fill="#ffffff"/>
-          <circle cx="260" cy="190" r="5" fill="#18c1e8"/>
-          <text x="260" y="224" text-anchor="middle" fill="#ffffff" fill-opacity=".85" font-size="16" font-weight="700" letter-spacing="3">MBPS</text>
-        </g>
-
-        <!-- connection links -->
-        <g class="links" fill="none" stroke="#18c1e8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 9">
-          <path d="M212 352C170 335 150 305 126 288"/>
-          <path d="M212 388L132 384"/>
-          <path d="M308 352C350 335 372 305 396 288"/>
-          <path d="M308 388L408 380"/>
-        </g>
-
-        <!-- signal waves from roof -->
-        <g class="waves" fill="none" stroke="#18c1e8" stroke-width="4" stroke-linecap="round">
-          <path class="wave wave--1" d="M249.3 275A14 14 0 0 1 270.7 275"/>
-          <path class="wave wave--2" d="M240.1 267.3A26 26 0 0 1 279.9 267.3"/>
-          <path class="wave wave--3" d="M230.9 259.6A38 38 0 0 1 289.1 259.6"/>
-        </g>
-
-        <!-- connected home -->
-        <g class="home">
-          <polygon points="196,338 260,288 324,338" fill="#18c1e8"/>
-          <rect x="212" y="335" width="96" height="82" rx="4" fill="url(#heroHouseGrad)"/>
-          <rect x="276" y="375" width="22" height="42" rx="3" fill="#0a2540"/>
-          <rect x="222" y="347" width="22" height="12" rx="2" fill="#0a2540" fill-opacity=".15"/>
-          <g fill="none" stroke="#0a2540" stroke-width="3" stroke-linecap="round">
-            <path d="M236.3 376.3A8 8 0 0 1 247.7 376.3"/>
-            <path d="M231.4 371.4A15 15 0 0 1 252.6 371.4"/>
-            <path d="M226.4 366.4A22 22 0 0 1 257.6 366.4"/>
-          </g>
-          <circle cx="242" cy="383" r="3.5" fill="#1456d6"/>
-        </g>
-
-        <!-- devices -->
-        <g class="devices">
-          <!-- TV -->
-          <rect x="44" y="246" width="84" height="54" rx="6" fill="#0f3a6e" stroke="#ffffff" stroke-opacity=".8" stroke-width="3"/>
-          <path d="M60 284l14-14 12 10 14-18 14 22z" fill="#18c1e8" fill-opacity=".55"/>
-          <rect x="74" y="302" width="24" height="6" rx="3" fill="#ffffff" fill-opacity=".8"/>
-          <!-- laptop -->
-          <rect x="52" y="352" width="70" height="42" rx="5" fill="#0f3a6e" stroke="#ffffff" stroke-opacity=".8" stroke-width="3"/>
-          <rect x="40" y="396" width="94" height="8" rx="4" fill="#ffffff" fill-opacity=".85"/>
-          <path d="M64 384l12-10 10 6 14-12 14 16z" fill="#18c1e8" fill-opacity=".45"/>
-          <!-- tablet -->
-          <rect x="396" y="248" width="76" height="52" rx="7" fill="#0f3a6e" stroke="#ffffff" stroke-opacity=".8" stroke-width="3"/>
-          <circle cx="434" cy="274" r="11" fill="none" stroke="#18c1e8" stroke-width="3"/>
-          <path d="M431 270l9 4-9 4z" fill="#ffffff"/>
-          <!-- phone -->
-          <rect x="408" y="346" width="38" height="68" rx="9" fill="#0f3a6e" stroke="#ffffff" stroke-opacity=".8" stroke-width="3"/>
-          <rect x="420" y="352" width="14" height="3" rx="1.5" fill="#ffffff" fill-opacity=".8"/>
-          <path d="M416 396a8 8 0 0 1 22 0" fill="none" stroke="#18c1e8" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="427" cy="400" r="2.6" fill="#18c1e8"/>
-        </g>
-      </svg>
+    <div class="hero__visual reveal" aria-hidden="true">
+      <div class="hero-art"><div class="hero-app" aria-hidden="true">
+    <div class="hero-app__bar">
+      <span class="hero-app__id"><svg class="icon ha-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-router"></use></svg><span>Home network</span></span>
+      <span class="status-pill"><i class="dot-ok"></i>Online</span>
+    </div>
+    <div class="hero-app__scene"><svg class="hero-signal" viewBox="0 0 340 150" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="appDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" class="il-dot"/></pattern>
+    <radialGradient id="appFade" cx="50%" cy="66%" r="62%"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="appMask"><rect width="340" height="150" fill="url(#appFade)"/></mask>
+  </defs>
+  <rect width="340" height="150" fill="url(#appDots)" mask="url(#appMask)"/>
+  <g mask="url(#appMask)">
+    <path class="il-fibre-base" d="M14 140C86 140 96 112 170 112"/>
+    <path class="il-fibre" d="M14 140C86 140 96 112 170 112"/>
+    <g class="il-rings"><circle cx="170" cy="104" r="30"/><circle cx="170" cy="104" r="56"/><circle cx="170" cy="104" r="82"/></g>
+  </g>
+  <circle class="il-pin" cx="14" cy="140" r="4.5"/>
+  <g class="il-router" transform="translate(142 104)">
+    <rect class="il-fill-inset" x="0" y="8" width="56" height="26" rx="7"/>
+    <path class="il-stroke" d="M0 8h56v19a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="none"/>
+    <path class="il-stroke-soft" d="M12 2 17 13M44 2 39 13"/>
+    <circle class="il-node-acc" cx="12" cy="2" r="2.4"/><circle class="il-node-acc" cx="44" cy="2" r="2.4"/>
+    <circle class="il-led" cx="11" cy="22" r="2.1"/><circle class="il-led" cx="20" cy="22" r="2.1"/>
+    <path class="il-stroke-soft" d="M42 22h6"/>
+  </g>
+</svg></div>
+    <div class="hero-app__metric">
+      <div class="ui-row"><span class="ui-eyebrow">Download speed</span><svg class="icon icon--duo ui-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></div>
+      <p class="ui-metric"><span class="num" data-bind="maxspeed" data-countup>0</span><span class="unit">Mbps</span></p>
+      <div class="ui-bar"><i style="width:84%"></i></div>
+      <p class="ui-sub">Fastest A-One-Net plan &middot; steady 30-day uptime</p>
+    </div>
+    <ul class="hero-app__devices"><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tv"></use></svg><span>TV</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg><span>Laptop</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gamepad"></use></svg><span>Console</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mobile"></use></svg><span>Phone</span><i class="dot-ok" aria-hidden="true"></i></li></ul>
+  </div></div>
     </div>
   </div>
-  <div class="hero__edge" aria-hidden="true"></div>
-</section>
-
-<!-- ============================ PLANS ============================ -->
-<section class="section" id="plans" aria-labelledby="plansTitle">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow eyebrow--dark">Broadband plans</p>
-      <h2 id="plansTitle">Simple plans for every home</h2>
-      <p class="section__lead">Pick the speed that fits your home. Every plan comes with free technical support and a stable connection built for daily life.</p>
-    </header>
-    <div class="plans-grid" id="plansGrid">
-      <noscript><p class="notice">Please turn on JavaScript in your browser to view the plan list, or contact us for the latest plans and prices.</p></noscript>
-    </div>
-    <p class="plans-note reveal">All prices are in Indian Rupees (INR) and exclude applicable taxes. Installation charges and router terms may apply. Contact us to confirm which plans are available at your address.</p>
+    <ul class="stats" aria-label="At a glance">
+      <li><strong><span data-bind="maxspeed">&ndash;</span><small>Mbps</small></strong><span>Top plan speed</span></li>
+      <li><strong data-bind="minprice">&ndash;</strong><span>Plans start from</span></li>
+      <li><strong data-bind="planCount">&ndash;</strong><span>Broadband plans</span></li>
+      <li><strong data-bind="areaCount">&ndash;</strong><span>Service areas</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============================ WHY A-ONE-NET ============================ -->
-<section class="section section--tint" id="why" aria-labelledby="whyTitle">
+<section class="section section--flush-b" id="plans-highlights" aria-labelledby="plans-title">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow eyebrow--dark">Why A-One-Net</p>
-      <h2 id="whyTitle">Internet that simply works, the way it should</h2>
-      <p class="section__lead">We focus on the things that matter at home: speed you can feel, a connection that stays on, and people who care when something goes wrong.</p>
-    </header>
-    <div class="features">
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-        <h3>High speed</h3>
-        <p>Fibre-grade connections deliver the speeds you chose, so large downloads, HD video and video calls run smoothly at the same time.</p>
-      </article>
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8a4 4 0 1 0 0 8c4 0 8-8 12-8a4 4 0 1 1 0 8c-4 0-8-8-12-8z"/></svg></span>
-        <h3>Truly unlimited data</h3>
-        <p>No data caps, no surprise limits and no slowdown after a quota. Watch, download and back up as much as you like.</p>
-      </article>
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="14" r=".6"/></svg></span>
-        <h3>Low latency for gaming</h3>
-        <p>A lean local network keeps response times low, so online games, cloud gaming and live streams stay quick and steady.</p>
-      </article>
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
-        <h3>Quick installation</h3>
-        <p>Request a connection and our technicians arrive on schedule, lay the cable neatly, set up your router and test every room.</p>
-      </article>
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M19.5 20c0 1.5-2 2-5 2"/></svg></span>
-        <h3>Local support</h3>
-        <p>Speak to people from your own city who know your area. Most questions are solved on the first call, often within minutes.</p>
-      </article>
-      <article class="feature reveal">
-        <span class="feature__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <h3>Reliable and secure</h3>
-        <p>Round-the-clock network monitoring and well-protected infrastructure keep your connection steady and your household safe online.</p>
-      </article>
+    <div class="section-head reveal">
+  <p class="eyebrow">Broadband plans</p>
+  <h2 id="plans-title">Plans that fit every home</h2>
+  <p>Pick the speed that matches your household. Every plan comes with unlimited data and simple pricing.</p>
+</div>
+    <div class="plan-grid plan-grid--3" data-plans data-limit="3"></div>
+    <p class="plan-note reveal"><a class="btn btn--secondary" href="plans.html">Compare all plans <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></p>
+  </div>
+</section>
+
+<section class="section section--alt section--why" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head reveal">
+  <p class="eyebrow">Why A-One-Net</p>
+  <h2 id="why-title">Everything a connected home needs</h2>
+  <p>We focus on the basics that matter most: a fast line, a steady signal and people who help when you need them.</p>
+</div>
+    <ul class="bento">
+      <li class="bento__tile bento__tile--hero reveal">
+        <div class="bento__art bento__art--dia" aria-hidden="true"><svg class="net-dia" viewBox="0 0 470 300" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="netDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.3" class="il-dot"/></pattern>
+    <radialGradient id="netFade" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#fff"/><stop offset="64%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="netMask"><rect width="470" height="300" fill="url(#netFade)"/></mask>
+  </defs>
+  <rect width="470" height="300" fill="url(#netDots)" mask="url(#netMask)"/>
+  <g mask="url(#netMask)"><g class="il-rings"><circle cx="235" cy="150" r="52"/><circle cx="235" cy="150" r="94"/><circle cx="235" cy="150" r="136"/></g></g>
+  <line class="il-link" x1="235" y1="150" x2="99" y2="77"/><line class="il-link" x1="235" y1="150" x2="369" y2="73"/><line class="il-link" x1="235" y1="150" x2="113" y2="227"/><line class="il-link" x1="235" y1="150" x2="373" y2="227"/>
+  <g class="net-node"><rect class="il-fill-card il-stroke" x="78" y="56" width="42" height="42" rx="11"/><use href="#i-tv" x="87" y="65" width="24" height="24" class="il-glyph"/><text class="net-label" x="99" y="114" text-anchor="middle">TV</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="348" y="52" width="42" height="42" rx="11"/><use href="#i-laptop" x="357" y="61" width="24" height="24" class="il-glyph"/><text class="net-label" x="369" y="110" text-anchor="middle">Laptop</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="92" y="206" width="42" height="42" rx="11"/><use href="#i-gamepad" x="101" y="215" width="24" height="24" class="il-glyph"/><text class="net-label" x="113" y="264" text-anchor="middle">Console</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="352" y="206" width="42" height="42" rx="11"/><use href="#i-mobile" x="361" y="215" width="24" height="24" class="il-glyph"/><text class="net-label" x="373" y="264" text-anchor="middle">Phone</text></g>
+  <rect class="il-fill-acc net-router" x="207" y="124" width="56" height="52" rx="14"/><use href="#i-router" x="219" y="136" width="28" height="28" class="il-glyph-acc"/>
+  <text class="net-label net-label--acc" x="235" y="192" text-anchor="middle">Router</text>
+</svg></div>
+        <div class="bento__text"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg></span><h3>A connected home, handled</h3><p>One network that reaches every room and every device, monitored and maintained so it simply stays on.</p></div>
+      </li>
+      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-infinity"></use></svg></span><h3>Truly unlimited data</h3><p>No caps and no throttling. Use as much as your household needs.</p>
+        <div class="bento__viz"><svg class="viz viz-usage" viewBox="0 0 260 96" aria-hidden="true" focusable="false">
+  <text class="vu-cap" x="150" y="26" text-anchor="middle">Typical cap</text>
+  <line class="vu-capline" x1="150" y1="34" x2="150" y2="78"/>
+  <rect class="vu-track" x="14" y="52" width="232" height="18" rx="9"/>
+  <rect class="vu-fill" x="14" y="52" width="232" height="18" rx="9" pathLength="100"/>
+  <g class="vu-inf" transform="translate(222 61)">
+    <path d="M0 0c-4.5-5.8-8.3-9-12.4-9a9 9 0 0 0 0 18c4.1 0 7.9-3.2 12.4-9zm0 0c4.5 5.8 8.3 9 12.4 9a9 9 0 0 0 0-18c-4.1 0-7.9 3.2-12.4 9z"/>
+  </g>
+  <text class="vu-label" x="14" y="90">0</text>
+  <text class="vu-label vu-label--end" x="246" y="90" text-anchor="end">No limit</text>
+</svg></div></li>
+      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gamepad"></use></svg></span><h3>Low latency</h3><p>A responsive line for calls, classes and gaming.</p>
+        <div class="bento__viz"><svg class="viz viz-ping" viewBox="0 0 260 84" aria-hidden="true" focusable="false">
+  <path class="il-grid" d="M10 28H250M10 51H250M10 74H250"/>
+  <path class="il-area" d="M10 46 40 40 70 52 100 30 130 44 160 22 190 38 220 18 250 30 L250 74 L10 74 Z"/>
+  <path class="il-plot" d="M10 46 40 40 70 52 100 30 130 44 160 22 190 38 220 18 250 30"/><circle class="il-dot-acc" cx="10" cy="46" r="2.4"/><circle class="il-dot-acc" cx="40" cy="40" r="2.4"/><circle class="il-dot-acc" cx="70" cy="52" r="2.4"/><circle class="il-dot-acc" cx="100" cy="30" r="2.4"/><circle class="il-dot-acc" cx="130" cy="44" r="2.4"/><circle class="il-dot-acc" cx="160" cy="22" r="2.4"/><circle class="il-dot-acc" cx="190" cy="38" r="2.4"/><circle class="il-dot-acc" cx="220" cy="18" r="2.4"/><circle class="il-dot-acc" cx="250" cy="30" r="2.4"/>
+</svg></div></li>
+      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wrench"></use></svg></span><h3>Quick installation</h3><p>Book, install, online. A tidy professional set-up, usually within days.</p>
+        <div class="bento__viz"><ul class="timeline" aria-hidden="true"><li class="tl-step"><span class="tl-dot"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span><span class="tl-label">Book</span></li><li class="tl-step"><span class="tl-dot"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wrench"></use></svg></span><span class="tl-label">Install</span></li><li class="tl-step"><span class="tl-dot"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wifi"></use></svg></span><span class="tl-label">Online</span></li></ul></div></li>
+      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span><h3>Reliable service</h3><p>Thirty days of steady uptime, watched around the clock.</p>
+        <div class="bento__viz"><div class="uptime" aria-hidden="true"><i class="ut" style="--d:0ms"></i><i class="ut" style="--d:26ms"></i><i class="ut" style="--d:52ms"></i><i class="ut" style="--d:78ms"></i><i class="ut" style="--d:104ms"></i><i class="ut" style="--d:130ms"></i><i class="ut" style="--d:156ms"></i><i class="ut" style="--d:182ms"></i><i class="ut" style="--d:208ms"></i><i class="ut" style="--d:234ms"></i><i class="ut" style="--d:260ms"></i><i class="ut is-dip" style="--d:286ms"></i><i class="ut" style="--d:312ms"></i><i class="ut" style="--d:338ms"></i><i class="ut" style="--d:364ms"></i><i class="ut" style="--d:390ms"></i><i class="ut" style="--d:416ms"></i><i class="ut" style="--d:442ms"></i><i class="ut" style="--d:468ms"></i><i class="ut" style="--d:494ms"></i><i class="ut" style="--d:520ms"></i><i class="ut" style="--d:546ms"></i><i class="ut" style="--d:572ms"></i><i class="ut is-dip" style="--d:598ms"></i><i class="ut" style="--d:624ms"></i><i class="ut" style="--d:650ms"></i><i class="ut" style="--d:676ms"></i><i class="ut" style="--d:702ms"></i><i class="ut" style="--d:728ms"></i><i class="ut" style="--d:754ms"></i></div></div></li>
+      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-headset"></use></svg></span><h3>Local support</h3><p>Real people who answer and follow through.</p>
+        <div class="bento__viz"><div class="chat-viz" aria-hidden="true">
+    <div class="bubble bubble--in"><span class="bubble-av"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg></span><p>My connection dropped this evening.</p></div>
+    <div class="bubble bubble--out"><p>On it. We see your line now and it's back up.</p></div>
+  </div></div></li>
+      <li class="bento__tile bento__tile--wide reveal">
+        <div class="bento__wide-copy"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg></span><h3>Clear pricing</h3><p>Plain rupee pricing with every detail shown up front, so there are no surprises on your bill.</p></div>
+        <div class="bento__wide-viz"><div class="receipt-row" aria-hidden="true"><div class="rcr__cell rcr-name"><small>Plan</small><b data-bind="minplanname">&ndash;</b></div><div class="rcr__cell"><small>Data</small><b data-bind="minplandata">&ndash;</b></div><div class="rcr__cell"><small>Validity</small><b data-bind="minplanvalidity">&ndash;</b></div><div class="rcr__cell rcr-price"><small>Per cycle</small><b data-bind="minprice">&ndash;</b></div></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="speed-test" aria-labelledby="speed-title">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split__copy">
+        <p class="eyebrow">Speed test</p>
+        <h2 id="speed-title">Know your speed in seconds</h2>
+        <p>Run a quick test to see your download, upload and latency. It is a simple way to check that your connection is performing as it should.</p>
+        <a class="btn btn--primary btn--lg" href="#speed-test" data-speedtest><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg> Run a Speed Test</a>
+        <p class="notice speed-note" id="speedTestNote" role="status" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg><span>The speed test link has not been set up yet. Please check back soon.</span></p>
+      </div>
+      <div class="split__art"><div class="gauge-card" aria-hidden="true">
+      <div class="gauge-card__head"><span class="ui-eyebrow">Top plan speed</span><svg class="icon gauge-head-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></div>
+      <svg class="gauge" viewBox="0 0 320 196" aria-hidden="true" focusable="false" style="--f:0.83">
+  <path class="g-track" d="M44 168 A116 116 0 0 1 276 168" pathLength="100"/>
+  <path class="g-arc" d="M44 168 A116 116 0 0 1 276 168" pathLength="100"/>
+  <path class="g-tick" d="M57.0 168.0 44.0 168.0"/><text class="g-tk-label" data-tick="0" x="24.0" y="172.0" text-anchor="end">0</text><path class="g-tick" d="M87.2 95.2 78.0 86.0"/><text class="g-tk-label" data-tick="0.25" x="63.8" y="75.8" text-anchor="end">0</text><path class="g-tick" d="M160.0 65.0 160.0 52.0"/><text class="g-tk-label" data-tick="0.5" x="160.0" y="26.0" text-anchor="middle">0</text><path class="g-tick" d="M232.8 95.2 242.0 86.0"/><text class="g-tk-label" data-tick="0.75" x="256.2" y="75.8" text-anchor="start">0</text><path class="g-tick" d="M263.0 168.0 276.0 168.0"/><text class="g-tk-label" data-tick="1" x="296.0" y="172.0" text-anchor="start">0</text>
+  <g class="g-needle"><polygon class="g-needle-body" points="160,72 165,162 160,180 155,162"/></g>
+  <circle class="g-hub-ring" cx="160" cy="168" r="12"/>
+  <circle class="g-hub" cx="160" cy="168" r="8"/><circle class="g-hub-dot" cx="160" cy="168" r="3.2"/>
+</svg>
+      <p class="gauge-readout"><span class="num" data-bind="maxspeed" data-countup>0</span><span class="unit">Mbps</span></p>
+      <p class="gauge-sub">Needle and scale reflect your fastest A-One-Net plan.</p>
+    </div></div>
     </div>
   </div>
 </section>
 
-<!-- ============================ COVERAGE ============================ -->
-<section class="section" id="coverage" aria-labelledby="coverageTitle">
-  <div class="container coverage">
-    <div class="coverage__art reveal" aria-hidden="true">
-      <svg class="coverage-svg" viewBox="0 0 480 400" focusable="false" role="presentation">
-        <defs>
-          <radialGradient id="covGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#18c1e8" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#18c1e8" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="480" height="400" rx="24" fill="#eaf1fc"/>
-        <g stroke="#c5d6f2" stroke-width="1">
-          <path d="M0 80H480M0 160H480M0 240H480M0 320H480"/>
-          <path d="M96 0V400M192 0V400M288 0V400M384 0V400"/>
-        </g>
-        <circle cx="240" cy="200" r="170" fill="url(#covGlow)"/>
-        <g class="cov-rings" fill="none" stroke="#1456d6" stroke-width="1.5">
-          <circle class="ring ring--1" cx="240" cy="200" r="60"/>
-          <circle class="ring ring--2" cx="240" cy="200" r="110"/>
-          <circle class="ring ring--3" cx="240" cy="200" r="160"/>
-        </g>
-        <g stroke="#1456d6" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round" fill="none">
-          <path d="M240 200L120 110M240 200L370 120M240 200L90 270M240 200L390 290M240 200L240 52M240 200L250 350"/>
-          <path d="M120 110L90 270M370 120L390 290"/>
-        </g>
-        <g fill="#ffffff" stroke="#1456d6" stroke-width="3">
-          <circle cx="120" cy="110" r="11"/>
-          <circle cx="370" cy="120" r="11"/>
-          <circle cx="90" cy="270" r="11"/>
-          <circle cx="390" cy="290" r="11"/>
-          <circle cx="240" cy="52" r="9"/>
-          <circle cx="250" cy="350" r="9"/>
-        </g>
-        <g fill="#18c1e8">
-          <circle cx="120" cy="110" r="4"/>
-          <circle cx="370" cy="120" r="4"/>
-          <circle cx="90" cy="270" r="4"/>
-          <circle cx="390" cy="290" r="4"/>
-        </g>
-        <!-- central tower -->
-        <g>
-          <circle cx="240" cy="200" r="26" fill="#0a2540"/>
-          <path d="M240 186l-7 22h14zM236 200h8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M229 189a14 14 0 0 1 0-12M251 189a14 14 0 0 0 0-12" fill="none" stroke="#18c1e8" stroke-width="2.5" stroke-linecap="round" transform="translate(0 6)"/>
-        </g>
-      </svg>
-    </div>
-    <div class="coverage__copy">
-      <header class="section__head section__head--left reveal">
-        <p class="eyebrow eyebrow--dark">Coverage</p>
-        <h2 id="coverageTitle">Growing across your neighbourhood</h2>
-        <p class="section__lead">Our fibre network keeps expanding street by street. We currently serve the areas below, and new locations are added regularly.</p>
-      </header>
-      <ul class="area-list" id="areaList" aria-label="Areas we serve">
-        <noscript><li>Contact us to check service in your area.</li></noscript>
+<section class="section section--alt" id="support-teaser" aria-labelledby="support-teaser-title">
+  <div class="container">
+    <div class="teaser reveal">
+      <div class="teaser__copy">
+        <p class="eyebrow">Support</p>
+        <h2 id="support-teaser-title">Help when you need it</h2>
+        <p>Our support team is a call or a message away. Browse quick answers or reach us directly.</p>
+        <a class="btn btn--primary" href="support.html">Visit the Support Centre <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <ul class="channels">
+        <li class="channel" data-holder hidden><a class="channel__link" data-bind="phone-link"><svg class="icon ch-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg><span><small>Call us</small><b data-bind="phone"></b></span><svg class="icon channel__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a></li>
+        <li class="channel" data-holder hidden><a class="channel__link" data-bind="email-link"><svg class="icon ch-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span><small>Email us</small><b data-bind="email"></b></span><svg class="icon channel__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a></li>
+        <li class="channel"><a class="channel__link" href="support.html#faq"><svg class="icon ch-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span><small>Quick answers</small><b>Frequently asked questions</b></span><svg class="icon channel__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a></li>
       </ul>
-      <p class="coverage__cta reveal">Not listed? <a href="#contact">Contact us</a> and we will check if we can reach you.</p>
     </div>
   </div>
 </section>
 
-<!-- ============================ SPEED TEST ============================ -->
-<section class="speed" id="speedtest" aria-labelledby="speedTitle">
-  <div class="container speed__inner">
-    <div class="speed__copy reveal">
-      <p class="eyebrow">Speed test</p>
-      <h2 id="speedTitle">See what your connection can really do</h2>
-      <p class="speed__lead">Run a quick test to measure your download speed, upload speed and ping. It takes under a minute and helps us both confirm that you are getting the performance you pay for.</p>
-      <ul class="tips">
-        <li>Use a wired cable or stand close to your router for the most accurate result.</li>
-        <li>Pause large downloads, streams and updates on other devices first.</li>
-        <li>Run the test two or three times at different hours and note the results.</li>
-      </ul>
-      <div class="speed__action">
-        <a class="btn btn-accent btn-lg" id="speedTestBtn" href="#speedtest">Test Your Speed</a>
-      </div>
-      <p class="speed__note" id="speedTestNote" role="status" hidden>The speed test link is being set up. In the meantime, our support team can check your line for you.</p>
-    </div>
-    <div class="speed__art" aria-hidden="true">
-      <svg class="speed-svg" viewBox="0 0 400 270" focusable="false" role="presentation">
-        <defs>
-          <linearGradient id="speedGaugeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#4f8cff"/>
-            <stop offset="1" stop-color="#18c1e8"/>
-          </linearGradient>
-        </defs>
-        <path d="M80 190A120 120 0 0 1 320 190" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="16" stroke-linecap="round"/>
-        <path d="M80 190A120 120 0 0 1 284.85 105.15" fill="none" stroke="url(#speedGaugeGrad)" stroke-width="16" stroke-linecap="round"/>
-        <g stroke="#ffffff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round">
-          <line x1="112.0" y1="190.0" x2="98.0" y2="190.0"/>
-          <line x1="110.6" y1="161.0" x2="103.0" y2="158.5"/>
-          <line x1="124.0" y1="134.7" x2="117.5" y2="130.0"/>
-          <line x1="144.7" y1="114.0" x2="140.0" y2="107.5"/>
-          <line x1="171.0" y1="100.6" x2="168.5" y2="93.0"/>
-          <line x1="200.0" y1="102.0" x2="200.0" y2="88.0"/>
-          <line x1="229.0" y1="100.6" x2="231.5" y2="93.0"/>
-          <line x1="255.3" y1="114.0" x2="260.0" y2="107.5"/>
-          <line x1="276.0" y1="134.7" x2="282.5" y2="130.0"/>
-          <line x1="289.4" y1="161.0" x2="297.0" y2="158.5"/>
-          <line x1="288.0" y1="190.0" x2="302.0" y2="190.0"/>
-        </g>
-        <g class="needle needle--speed">
-          <line x1="200" y1="190" x2="200" y2="96" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-          <line x1="200" y1="190" x2="200" y2="96" stroke="#18c1e8" stroke-width="2" stroke-linecap="round"/>
-        </g>
-        <circle cx="200" cy="190" r="12" fill="#ffffff"/>
-        <circle cx="200" cy="190" r="5" fill="#18c1e8"/>
-        <text x="200" y="232" text-anchor="middle" fill="#ffffff" fill-opacity=".85" font-size="16" font-weight="700" letter-spacing="3">MBPS</text>
-        <g fill="none" stroke="#18c1e8" stroke-width="4" stroke-linecap="round">
-          <path class="wave wave--1" d="M186 62a20 20 0 0 1 28 0"/>
-          <path class="wave wave--2" d="M176 50a34 34 0 0 1 48 0"/>
-          <path class="wave wave--3" d="M166 38a48 48 0 0 1 68 0"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ SUPPORT ============================ -->
-<section class="section" id="support" aria-labelledby="supportTitle">
+<section class="section section--tight" aria-labelledby="cta-title">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow eyebrow--dark">Support</p>
-      <h2 id="supportTitle">Answers and help when you need them</h2>
-      <p class="section__lead">Browse the most common questions below. If you do not find what you need, our support team is one call or message away.</p>
-    </header>
-    <div class="support">
-      <div class="faq reveal" id="faqList">
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>How long does a new connection take to install?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>In most serviceable areas, installation is completed within about 48 hours of your address being verified. Our technician lays the cable, sets up the router and tests the signal before leaving, so you are online the same visit.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>How do I set up or secure my Wi-Fi router?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>Your technician configures the router during installation and shares the Wi-Fi name and password with you. To change them later, open the router settings page printed on the device label, or ask our support team to guide you step by step.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>My internet feels slow. What should I check?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>Restart the router by switching it off for 30 seconds, move closer to it, and pause large downloads on other devices. Then run a speed test using a cable if possible. If the result is still well below your plan speed, contact support and share the result so we can investigate.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>How do I check my plan validity or renew my plan?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>Use the Sign In button at the top of this page to open the customer portal, where you can review your plan and its validity. Our support team can also help you complete a renewal or upgrade by phone or email.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Can I shift my connection to a new address?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden><p>Yes, as long as the new address is inside our coverage area. Tell us your new address at least a few days before you move and we will schedule the shift so that your downtime is as short as possible.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>How do I report an outage or a fault?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden><p>Call or email our support team with your name, registered phone number and address. We will check for a local outage first and, if needed, send a technician. Planned maintenance is announced in advance wherever possible.</p></div>
-        </div>
-        <div class="faq__item">
-          <h3 class="faq__heading"><button type="button" class="faq__q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Is the data really unlimited?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-          <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden><p>Yes. Every A-One-Net plan includes unlimited data for the full validity period, and your speed stays at the plan speed you selected.</p></div>
-        </div>
+    <div class="cta reveal">
+      <svg class="cta-rings" viewBox="0 0 700 300" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><g><circle cx="640" cy="150" r="60"/><circle cx="640" cy="150" r="130"/><circle cx="640" cy="150" r="200"/><circle cx="640" cy="150" r="270"/><circle cx="640" cy="150" r="340"/><circle cx="640" cy="150" r="410"/></g></svg>
+      <div class="cta__in">
+        <div class="cta__copy"><h2 id="cta-title">Ready to get connected?</h2><p>Choose a plan and our team will take care of the rest.</p></div>
+        <div class="cta__actions"><a class="btn btn--on-accent btn--lg" href="plans.html">Choose a Plan</a><a class="btn btn--ghost btn--lg" href="contact.html">Talk to Us <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
       </div>
-
-      <aside class="support-card reveal" aria-labelledby="reachTitle">
-        <h3 id="reachTitle">Reach our support team</h3>
-        <p>We are happy to help with new connections, billing questions and technical issues.</p>
-        <ul class="contact-list contact-list--dark">
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Phone</span><a data-bind="phone" href="#contact">Phone</a></span>
-          </li>
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Email</span><a data-bind="email" href="#contact">Email</a></span>
-          </li>
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Support hours</span><span data-bind="hours">Support hours</span></span>
-          </li>
-        </ul>
-        <a class="btn btn-accent" href="#contact">Send an enquiry</a>
-      </aside>
     </div>
   </div>
 </section>
-
-<!-- ============================ CONTACT ============================ -->
-<section class="section section--tint" id="contact" aria-labelledby="contactTitle">
-  <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow eyebrow--dark">Contact</p>
-      <h2 id="contactTitle">Get connected with A-One-Net</h2>
-      <p class="section__lead">Ask about a new connection, a plan upgrade or service in your area. Fill in the form and we will get back to you.</p>
-    </header>
-    <div class="contact">
-      <div class="contact__info reveal">
-        <ul class="contact-list">
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Phone</span><a data-bind="phone" href="#contact">Phone</a></span>
-          </li>
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Email</span><a data-bind="email" href="#contact">Email</a></span>
-          </li>
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Office address</span><address class="contact-list__address" data-bind="address">Office address</address></span>
-          </li>
-          <li>
-            <span class="contact-list__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <span class="contact-list__body"><span class="contact-list__label">Support hours</span><span data-bind="hours">Support hours</span></span>
-          </li>
-        </ul>
-      </div>
-
-      <form class="form reveal" id="contactForm" aria-labelledby="formTitle">
-        <h3 id="formTitle">Send us an enquiry</h3>
-        <div class="field">
-          <label for="fieldName">Full name</label>
-          <input type="text" id="fieldName" name="name" autocomplete="name" required maxlength="80" placeholder="Your full name">
-        </div>
-        <div class="field">
-          <label for="fieldPhone">Phone number</label>
-          <input type="tel" id="fieldPhone" name="phone" autocomplete="tel" inputmode="tel" required pattern="(?=(?:\D*\d){7,15}\D*$)[0-9 +\-]{7,18}" maxlength="18" placeholder="Your mobile number" title="Enter a valid phone number with 7 to 15 digits. You can use spaces, + or -">
-        </div>
-        <div class="field">
-          <label for="fieldMessage">Message</label>
-          <textarea id="fieldMessage" name="message" rows="4" required maxlength="500" placeholder="Tell us what you need, for example a new connection at your address"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg btn-block">Submit Enquiry</button>
-        <p class="form__error" id="formError" role="alert" hidden></p>
-        <p class="form__status" id="formStatus" role="status" aria-live="polite" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>
-
 </main>
-
-<!-- ============================ FOOTER ============================ -->
 <footer class="site-footer">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <a class="logo logo--light" href="#home" aria-label="A-One-Net home">
-        <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect width="64" height="64" rx="14" fill="#18c1e8" fill-opacity=".18"/>
-          <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-            <path d="M14 30a26 26 0 0 1 36 0"/>
-            <path d="M21 38a16 16 0 0 1 22 0"/>
-          </g>
-          <circle cx="32" cy="47" r="4.5" fill="#18c1e8"/>
-        </svg>
-        <span class="logo__text">A-One-Net</span>
-      </a>
-      <p>Fast, reliable home internet with truly unlimited data and support from a team you can reach.</p>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="A-One-Net, home page"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="9"/><g class="bm-stroke"><path d="M8.5 24.5 16 7l7.5 17.5"/><path d="M6 18.5h12.6"/></g><circle class="bm-node" cx="23.3" cy="18.5" r="2.25"/></svg><span class="brand__name">A<span class="brand__sep">-</span>One<span class="brand__sep">-</span>Net</span></a>
+        <p>Fast, reliable home internet with unlimited data plans and a support team that is easy to reach.</p>
+        <p class="footer__tag">Fast. Reliable. Home internet.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer__title">Explore</h2>
+        <ul class="footer__list">
+          <li><a href="index.html">Home</a></li><li><a href="plans.html">Plans</a></li>
+          <li><a href="coverage.html">Coverage</a></li><li><a href="support.html">Support</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Quick links</h2>
+        <ul class="footer__list">
+          <li><a href="index.html#speed-test" data-speedtest>Speed Test</a></li>
+          <li><a href="support.html#faq">Frequently asked questions</a></li>
+          <li><button type="button" class="footer__link-btn" data-open-login>Customer Sign In</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__title">Contact</h2>
+        <ul class="footer__list footer__contact">
+          <li data-holder hidden><svg class="icon fc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg><a data-bind="phone"></a></li>
+          <li data-holder hidden><svg class="icon fc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><a data-bind="email"></a></li>
+          <li data-holder hidden><svg class="icon fc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-bind="hours"></span></li>
+          <li data-holder hidden><svg class="icon fc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><address data-bind="address"></address></li>
+        </ul>
+      </div>
     </div>
-    <nav class="footer__col" aria-label="Quick links">
-      <h3>Quick links</h3>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#plans">Plans</a></li>
-        <li><a href="#why">Why A-One-Net</a></li>
-        <li><a href="#coverage">Coverage</a></li>
-        <li><a href="#speedtest">Speed Test</a></li>
-        <li><a href="#support">Support</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#signin" data-open-login>Sign In</a></li>
-      </ul>
-    </nav>
-    <div class="footer__col">
-      <h3>Contact</h3>
-      <ul class="footer__contact">
-        <li><a data-bind="phone" href="#contact">Phone</a></li>
-        <li><a data-bind="email" href="#contact">Email</a></li>
-        <li><address data-bind="address">Office address</address></li>
-        <li><span data-bind="hours">Support hours</span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer__bar">
-    <div class="container">
-      <p>&copy; <span id="year">2025</span> A-One-Net. All rights reserved.</p>
+    <div class="footer__bar">
+      <span>&copy; <span id="year">2025</span> A-One-Net. All rights reserved.</span>
+      <a class="back-top" href="#main">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg></a>
     </div>
   </div>
 </footer>
-
-<!-- ============================ SIGN IN MODAL ============================ -->
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
   <div class="modal__backdrop" data-close-login></div>
   <div class="modal__panel">
     <div class="modal__head">
-      <h2 id="loginTitle">Customer Login</h2>
-      <button type="button" class="modal__close" id="loginClose" aria-label="Close login">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+      <svg class="modal__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="9"/><g class="bm-stroke"><path d="M8.5 24.5 16 7l7.5 17.5"/><path d="M6 18.5h12.6"/></g><circle class="bm-node" cx="23.3" cy="18.5" r="2.25"/></svg>
+      <h2 id="loginTitle">Customer Sign In</h2>
+      <button type="button" class="modal__close" id="loginClose" aria-label="Close sign in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
     </div>
     <div class="modal__body">
       <div class="loader" id="loginLoader" role="status" hidden>
-        <span class="spinner" aria-hidden="true"></span>
-        <span>Loading secure login...</span>
+        <span class="spinner" aria-hidden="true"></span><span>Loading secure sign in&hellip;</span>
       </div>
-      <iframe id="loginFrame" class="modal__frame" title="Customer login" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="loginFrame" class="modal__frame" title="Customer sign in" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div class="fallback" id="loginFallback" hidden>
-        <svg class="icon fallback__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>
-        <p id="loginFallbackMsg">The login page could not be loaded here.</p>
-        <a class="btn btn-primary" id="loginFallbackLink" href="#signin" target="_blank" rel="noopener" hidden>Open login page</a>
+        <span class="tile tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></span>
+        <p id="loginFallbackMsg">The sign in page could not be loaded here.</p>
+        <a class="btn btn--primary" id="loginFallbackLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open sign in page <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
       </div>
     </div>
     <div class="modal__foot" id="loginHelp" hidden>
       <span>Blank page or an error message?</span>
-      <a id="loginHelpLink" href="#signin" target="_blank" rel="noopener">Open it in a separate tab</a>
+      <a id="loginHelpLink" href="#" target="_blank" rel="noopener noreferrer">Open it in a separate tab</a>
     </div>
   </div>
 </div>
-
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
