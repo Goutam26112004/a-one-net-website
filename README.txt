@@ -17,8 +17,9 @@ support.html      FAQ accordion and ways to reach support
 contact.html      Contact details and enquiry form
 css/styles.css    All styling for all pages, including both colour themes
 js/config.js      THE ONE PLACE TO EDIT DETAILS (see below)
-js/app.js         Behaviour shared by all pages (theme, plans, map, FAQ,
-                  Sign In pop-up, form, menu). You normally never edit this.
+js/app.js         Behaviour shared by all pages (theme, plans, comparison
+                  table, gauge, map and area search, FAQ, Sign In pop-up,
+                  form, menu). You normally never edit this.
 README.txt        This file. You do not need to upload it.
 
 
@@ -64,14 +65,19 @@ shows up everywhere at once. Keep the commas, quotes and brackets as they are.
                   symbol is added for you), popular (true or false) and
                   features (short bullet points). Add, remove or reorder plans
                   freely. Set popular to true on exactly one plan; it gets the
-                  "Most Popular" badge. The Plans page lists all plans. The
-                  Home page shows up to four and always includes the Most
-                  Popular one. The Contact form's plan list is built from the
-                  same plans.
+                  "Most Popular" badge. The Plans page lists all plans as
+                  cards and in a comparison table. The Home page shows up to
+                  three and always includes the Most Popular one. The Contact
+                  form's plan list is built from the same plans. The speed
+                  dial in the Home hero shows the fastest plan: its number,
+                  its needle position and its scale labels all come from the
+                  plans list.
   coverageAreas   Area names. They appear as the numbered list on the Coverage
-                  page, as numbered pins on the coverage map (the first 12
-                  areas are pinned; any further areas appear in the list only),
-                  and in the "service areas" counts.
+                  page, as numbered, labelled pins on the coverage map (the
+                  first 12 areas are pinned; any further areas appear in the
+                  list only), in the search box filter on the Coverage page,
+                  and in the "service areas" counts. Pin positions on the map
+                  are fixed spots, not real geography.
 
 All values currently in the file are obvious placeholders (for example
 "PUT-YOUR-LOGIN-URL-HERE", "+00 00000 00000" and "Sample Area One"). The plan
@@ -83,18 +89,31 @@ If js/config.js is missing or damaged, the pages still open, but the details
 its "not set up yet" message.
 
 
-COLOUR THEMES (DARK AND LIGHT)
-------------------------------
+DESIGN SYSTEM AND COLOUR THEMES (DARK AND LIGHT)
+------------------------------------------------
+The look is deliberately flat and restrained: solid surfaces, 1 pixel hairline
+borders, very soft short shadows, one accent colour (a cobalt blue) used for
+primary buttons, key numbers, the active page marker and focus rings, and
+neutral greys for everything else. The only gradient on the site is one
+faint, large wash behind the Home hero. Text uses the visitor's system font
+(no font files are loaded). Corner radii are 12 px (controls, small cards)
+and 20 px (large panels). Icons are one inline SVG set (24 px grid, 1.5 px
+round-cap stroke) defined once at the top of each page.
+
 The whole site has two complete themes. All colours live in two blocks at the
 top of css/styles.css, selected by data-theme="dark" or data-theme="light" on
-the page's html element. SVG illustrations use the same variables, so they
-change with the theme.
+the page's html element. Both blocks define exactly the same variable names.
+The illustrations (speed dial, home network scene, coverage map, speed chart)
+are inline SVG that use only these variables, so they change with the theme.
+To change the accent colour, edit --accent, --accent-hover, --accent-text,
+--accent-soft, --accent-line and --ring in both blocks (check text contrast
+afterwards; the current pairs meet WCAG AA).
 
   - A pill-shaped switch with a sun and a moon sits in the header on every
     page. The knob slides between them. It works with mouse, touch and
     keyboard (Tab to it, then Space or Enter) and is announced as a switch
     called "Dark mode".
-  - Switching is instant, with a short (about 0.35 second) colour fade. The
+  - Switching is instant, with a short (about 0.3 second) colour fade. The
     fade is skipped for visitors who ask their device to reduce motion.
   - The choice is saved in the browser (localStorage, key "a1n-theme") and is
     shared by all pages of the site.
@@ -105,6 +124,14 @@ change with the theme.
     painted, so there is no flash of the wrong theme.
   - If the browser blocks storage, the switch still works for the current page
     and the site falls back to the system setting on the next page.
+
+MOTION: content fades and rises slightly as it scrolls into view, the Home
+speed dial sweeps once and counts up on load, and cards lift 2 px on hover.
+The only repeating motion is a slow soft pulse on the signal arcs of the
+router drawing. Everything is switched off for visitors who ask their device
+to reduce motion. Content is visible without JavaScript, in print, and the
+page reveals anything still hidden after 3 seconds without scrolling, so
+nothing can stay invisible.
 
 
 SIGN IN POP-UP (EMBEDDED LOGIN)
@@ -154,27 +181,30 @@ they do not match your service:
 
   - All headlines, intro text, button labels and section copy on every page.
   - Marketing statements that you should check are true for your service:
-      "unlimited data" (hero text, the "Truly unlimited data" feature, the
-      "Unlimited" chip in the Home hero, the "Included with every plan" card
-      on Plans, the FAQ "Is the data really unlimited?" and the footer line);
+      "unlimited data" (hero text and checklist, the "Truly unlimited data"
+      tile, the "Unlimited data" note under the dial, the "Included with every
+      plan" row on Plans, the FAQ "Is the data really unlimited?" and the
+      footer line);
       "quick installation" and the FAQ "How long does installation take?"
       (it says "a few working days");
       "monitored and maintained", "low latency", "support that picks up",
-      "friendly local support" and "clear, honest pricing" (Home feature cards
-      and hero points);
-      "Reliable" and "Always reliable" wording on Home.
+      "friendly local support" and "clear, honest pricing" (Home tiles and
+      hero points);
+      "Move to a faster plan any time" and "Ask us about installation and
+      equipment" (reassurance row on Plans).
     If you change a plan's data value to a capped amount, update the "unlimited"
-    sentences too. The plan cards themselves always show the data value from
-    config.js.
+    sentences too. The plan cards and the comparison table always show the
+    data value from config.js.
   - The eight FAQ questions and answers (support.html).
-  - The four "Quick fixes" steps (support.html) and the four "Four easy steps"
-    (coverage.html).
+  - The four "Before you call" steps (support.html) and the four "Four easy
+    steps" (coverage.html).
   - The footer tagline and the "Fast. Reliable. Home internet." line.
   - Page titles and meta descriptions (in the head of each page).
-  - The decorative gauge in the Home hero shows the highest plan speed from the
-    config. The mini speed gauge, scenes and map are illustrations only; the
-    map is a stylised drawing, not a geographic map, and its scale label says
-    "Illustrative scale".
+  - The illustrations are drawings only and are labelled "Illustration" or
+    "Illustrative scale": the speed dial (its number and scale come from the
+    plans, but it is not a live measurement), the home network scene, the
+    sample speed chart (a generic curve, not real results) and the coverage
+    map (a stylised drawing, not a geographic map).
   - The favicon (a small inline picture in the head of each page) uses fixed
     brand colours.
 
@@ -182,8 +212,9 @@ they do not match your service:
 BROWSER NOTES
 -------------
 The site uses current CSS and JavaScript (CSS variables, grid, flexbox, the
-:has() selector for the open-FAQ outline, and an IntersectionObserver for the
-fade-in on scroll). In an older browser the content stays fully usable and only
-the polish may be reduced. With JavaScript turned off, the pages and styling
-still load, but the details from config.js (plans, coverage list, contact
-values), the theme switch, the FAQ and the Sign In pop-up need JavaScript.
+:has() selector, backdrop blur and an IntersectionObserver for the fade-in on
+scroll). In an older browser the content stays fully usable and only the
+polish may be reduced. With JavaScript turned off, the pages and styling still
+load and all static text is visible, but the details from config.js (plans,
+comparison table, coverage list and map pins, contact values), the theme
+switch, the FAQ and the Sign In pop-up need JavaScript.

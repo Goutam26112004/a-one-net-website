@@ -216,14 +216,13 @@
 
   /* ---------- plans ---------- */
 
-  function planCard(plan, maxSpeed, compact) {
+  function planCard(plan, maxSpeed) {
     var pct = (isFinite(plan.speedNum) && maxSpeed > 0) ? Math.max(8, Math.round(plan.speedNum / maxSpeed * 100)) : 0;
     var features = plan.features.map(function (f) { return '<li>' + icon('check') + '<span>' + esc(f) + '</span></li>'; }).join('');
     var href = 'contact.html?plan=' + encodeURIComponent(plan.name);
     return '' +
-      '<article class="plan card reveal' + (plan.popular ? ' plan--popular' : '') + (compact ? ' plan--compact' : '') + '">' +
-        (plan.popular ? '<span class="plan__badge">Most Popular</span>' : '') +
-        '<h3 class="plan__name">' + esc(plan.name) + '</h3>' +
+      '<article class="plan reveal' + (plan.popular ? ' plan--popular' : '') + '">' +
+        '<div class="plan__top"><h3 class="plan__name">' + esc(plan.name) + '</h3>' + (plan.popular ? '<span class="plan__badge">Most Popular</span>' : '') + '</div>' +
         '<p class="plan__speed"><span class="plan__speed-num">' + esc(plan.speed) + '</span><span class="plan__speed-unit">Mbps</span></p>' +
         (pct ? '<div class="plan__meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : '') +
         '<p class="plan__price"><strong>' + esc(formatPrice(plan.price)) + '</strong>' + (plan.validity ? '<span>/ ' + esc(plan.validity) + '</span>' : '') + '</p>' +
@@ -232,7 +231,7 @@
           (plan.validity ? '<div><dt>Validity</dt><dd>' + esc(plan.validity) + '</dd></div>' : '') +
         '</dl>' +
         (features ? '<ul class="plan__features">' + features + '</ul>' : '') +
-        '<a class="btn ' + (plan.popular ? 'btn--primary' : 'btn--ghost') + '" href="' + esc(href) + '" aria-label="Choose the ' + esc(plan.name) + ' plan">Choose Plan ' + icon('arrow') + '</a>' +
+        '<a class="btn ' + (plan.popular ? 'btn--primary' : 'btn--secondary') + '" href="' + esc(href) + '" aria-label="Choose the ' + esc(plan.name) + ' plan">Choose Plan ' + icon('arrow') + '</a>' +
       '</article>';
   }
 
@@ -259,9 +258,57 @@
         picked.sort(function (a, b) { return a - b; });
         shown = picked.map(function (i) { return plans[i]; });
       }
-      var compact = grid.getAttribute('data-compact') === 'true';
-      grid.innerHTML = shown.map(function (p) { return planCard(p, maxSpeed, compact); }).join('');
+      grid.innerHTML = shown.map(function (p) { return planCard(p, maxSpeed); }).join('');
     });
+  }
+
+  function renderCompare() {
+    var body = doc.querySelector('[data-compare]');
+    if (!body) { return; }
+    var plans = getPlans();
+    if (!plans.length) { body.innerHTML = '<tr><td colspan="6">Please contact us for our current plans and prices.</td></tr>'; return; }
+    body.innerHTML = plans.map(function (p) {
+      var href = 'contact.html?plan=' + encodeURIComponent(p.name);
+      return '<tr' + (p.popular ? ' class="is-popular"' : '') + '>' +
+        '<td>' + esc(p.name) + (p.popular ? '<span class="badge-mini">Most Popular</span>' : '') + '</td>' +
+        '<td class="num">' + esc(p.speed) + ' Mbps</td>' +
+        '<td>' + esc(p.data) + '</td>' +
+        '<td>' + esc(p.validity || '\u2013') + '</td>' +
+        '<td class="num">' + esc(formatPrice(p.price)) + '</td>' +
+        '<td><a class="btn btn--secondary btn--sm" href="' + esc(href) + '" aria-label="Choose the ' + esc(p.name) + ' plan">Choose</a></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  /* ---------- hero gauge: scale, needle and count-up all come from the top plan speed ---------- */
+
+  function renderGauge() {
+    var svg = doc.querySelector('svg.gauge');
+    if (!svg) { return; }
+    var speeds = getPlans().map(function (p) { return p.speedNum; }).filter(function (n) { return isFinite(n) && n > 0; });
+    var max = speeds.length ? Math.max.apply(null, speeds) : 500;
+    var unit = max >= 250 ? 100 : 20;
+    var scaleMax = Math.max(unit, Math.ceil(max * 1.2 / unit) * unit);
+    var frac = Math.min(1, max / scaleMax);
+    svg.style.setProperty('--f', frac.toFixed(3));
+    all('[data-tick]', svg).forEach(function (t) {
+      t.textContent = String(Math.round(scaleMax * Number(t.getAttribute('data-tick')) / 6));
+    });
+    var value = svg.querySelector('.g-value');
+    if (!value || prefersReducedMotion) { return; }
+    var start = null;
+    var shown = String(max);
+    value.textContent = '0';
+    function step(ts) {
+      if (start === null) { start = ts; }
+      var t = Math.min(1, (ts - start) / 1500);
+      var eased = 1 - Math.pow(1 - t, 3);
+      value.textContent = t < 1 ? String(Math.round(max * eased)) : shown;
+      if (t < 1) { window.requestAnimationFrame(step); }
+    }
+    window.requestAnimationFrame(step);
+    // Safety net: never leave a partial number on screen.
+    window.setTimeout(function () { value.textContent = shown; }, 2600);
   }
 
   function renderPlanSelect() {
@@ -277,11 +324,12 @@
 
   /* ---------- coverage areas and map ---------- */
 
-  // Pins are placed on rings around the hub tower. Angles are degrees, rho is the distance from the hub (0 to 1).
-  var MAP = { hubX: 320, hubY: 232, rx: 215, ry: 160 };
+  // Pins sit on fixed, hand-spaced positions on the map (x, y in map units) so labels never collide.
+  // The third value says which side of the pin its label goes on. The first 12 areas are pinned.
   var MAP_SLOTS = [
-    [35, 0.38], [125, 0.4], [215, 0.38], [305, 0.4],
-    [-12, 0.8], [40, 0.74], [88, 0.8], [142, 0.74], [190, 0.8], [234, 0.74], [276, 0.8], [326, 0.74]
+    [140, 170, 'start'], [200, 350, 'start'], [130, 240, 'start'], [180, 118, 'start'],
+    [520, 185, 'end'], [520, 262, 'end'], [470, 322, 'end'], [420, 372, 'end'],
+    [370, 148, 'middle'], [250, 205, 'start'], [470, 108, 'end'], [200, 305, 'start']
   ];
 
   function renderAreas() {
@@ -299,40 +347,29 @@
     }
 
     var pins = byId('mapPins');
-    var spokes = byId('mapSpokes');
     var rings = byId('mapRings');
-    if (!pins) { return; }
+    if (pins) {
+      var ringHtml = '';
+      var pinHtml = '';
+      areas.slice(0, MAP_SLOTS.length).forEach(function (name, i) {
+        var x = MAP_SLOTS[i][0];
+        var y = MAP_SLOTS[i][1];
+        var anchor = MAP_SLOTS[i][2];
+        var lx = anchor === 'middle' ? 0 : (anchor === 'start' ? 18 : -18);
+        var ly = anchor === 'middle' ? -18 : 4.5;
+        var label = name.length > 22 ? name.slice(0, 21) + '\u2026' : name;
 
-    var spokeHtml = '';
-    var ringHtml = '';
-    var pinHtml = '';
-    areas.slice(0, MAP_SLOTS.length).forEach(function (name, i) {
-      var a = MAP_SLOTS[i][0] * Math.PI / 180;
-      var rho = MAP_SLOTS[i][1];
-      var x = MAP.hubX + Math.cos(a) * MAP.rx * rho;
-      var y = MAP.hubY + Math.sin(a) * MAP.ry * rho;
-      var cx = Math.cos(a);
-      var anchor = Math.abs(cx) < 0.22 ? 'middle' : (cx > 0 ? 'start' : 'end');
-      var lx = anchor === 'middle' ? 0 : (cx > 0 ? 18 : -18);
-      var ly = anchor === 'middle' ? (Math.sin(a) > 0 ? 32 : -20) : 5;
-      var label = name.length > 22 ? name.slice(0, 21) + '\u2026' : name;
-      var mx = (MAP.hubX + x) / 2 + (y - MAP.hubY) * 0.12;
-      var my = (MAP.hubY + y) / 2 - (x - MAP.hubX) * 0.12;
-      var fx = x.toFixed(1);
-      var fy = y.toFixed(1);
-
-      spokeHtml += '<path d="M' + MAP.hubX + ' ' + MAP.hubY + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + fx + ' ' + fy + '"/>';
-      ringHtml += '<circle cx="' + fx + '" cy="' + fy + '" r="46"/>';
-      pinHtml += '<g class="map-pin" data-pin="' + i + '" transform="translate(' + fx + ' ' + fy + ')">' +
-        '<circle class="pin-pulse" r="16" style="fill:none;stroke:var(--accent);stroke-width:1.5;animation-delay:' + ((i % 4) * 0.7).toFixed(1) + 's"/>' +
-        '<circle class="pin-dot" r="10" style="fill:url(#mpPinGrad);stroke:var(--map-halo);stroke-width:2.5"/>' +
-        '<text class="pin-num" text-anchor="middle" y="4" style="font-size:11px;font-weight:800;fill:var(--on-accent)">' + (i + 1) + '</text>' +
-        '<text class="pin-label" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" style="font-size:13px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--map-halo);stroke-width:4px;stroke-linejoin:round">' + esc(label) + '</text>' +
-        '</g>';
-    });
-    if (spokes) { spokes.innerHTML = spokeHtml; }
-    if (rings) { rings.innerHTML = ringHtml; }
-    pins.innerHTML = pinHtml;
+        ringHtml += '<circle cx="' + x + '" cy="' + y + '" r="34"/>';
+        pinHtml += '<g class="map-pin" data-pin="' + i + '" transform="translate(' + x + ' ' + y + ')">' +
+          '<circle class="pin-halo" r="18"/>' +
+          '<circle class="pin-dot" r="10"/>' +
+          '<text class="pin-num" y="3.6">' + (i + 1) + '</text>' +
+          '<text class="pin-label" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '">' + esc(label) + '</text>' +
+          '</g>';
+      });
+      if (rings) { rings.innerHTML = ringHtml; }
+      pins.innerHTML = pinHtml;
+    }
 
     // Hovering a name highlights its pin, and the other way round.
     function mark(index, on) {
@@ -345,12 +382,35 @@
       var i = li.getAttribute('data-pin-index');
       li.addEventListener('mouseenter', function () { mark(i, true); });
       li.addEventListener('mouseleave', function () { mark(i, false); });
+      li.addEventListener('click', function () {
+        all('.is-active[data-pin], .is-active[data-pin-index]').forEach(function (el) { el.classList.remove('is-active'); });
+        mark(i, true);
+      });
     });
     all('[data-pin]').forEach(function (pin) {
       var i = pin.getAttribute('data-pin');
       pin.addEventListener('mouseenter', function () { mark(i, true); });
       pin.addEventListener('mouseleave', function () { mark(i, false); });
     });
+
+    // Search box: filters the list and fades the pins of areas that do not match.
+    var filter = byId('areaFilter');
+    var empty = byId('areaEmpty');
+    if (filter) {
+      filter.addEventListener('input', function () {
+        var q = filter.value.trim().toLowerCase();
+        var shown = 0;
+        areas.forEach(function (name, i) {
+          var hit = !q || name.toLowerCase().indexOf(q) !== -1;
+          var li = doc.querySelector('[data-pin-index="' + i + '"]');
+          var pin = doc.querySelector('[data-pin="' + i + '"]');
+          if (li) { li.classList.toggle('is-dim', !hit); }
+          if (pin) { pin.classList.toggle('is-dim', !hit); }
+          if (hit) { shown += 1; }
+        });
+        if (empty) { empty.hidden = !(areas.length && shown === 0); }
+      });
+    }
   }
 
   /* ---------- speed test links ---------- */
@@ -431,8 +491,8 @@
 
     function setState(btn, open) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      var panel = byId(btn.getAttribute('aria-controls'));
-      if (panel) { panel.hidden = !open; }
+      var item = btn.closest ? btn.closest('.faq__item') : null;
+      if (item) { item.classList.toggle('is-open', open); }
     }
 
     buttons.forEach(function (btn) {
@@ -459,7 +519,13 @@
     var messageField = byId('fieldMessage');
     if (!form || !status || !nameField || !phoneField || !messageField) { return; }
 
+    function clearInvalid() {
+      [nameField, phoneField, emailField, messageField].forEach(function (f) { if (f) { f.removeAttribute('aria-invalid'); } });
+    }
+
     function fail(message, field) {
+      clearInvalid();
+      field.setAttribute('aria-invalid', 'true');
       status.hidden = true;
       if (errorText) { errorText.textContent = message; }
       if (errorBox) { errorBox.hidden = false; }
@@ -496,13 +562,15 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Please enter a valid email address, or leave the field empty.', emailField); return; }
       if (!message) { fail('Please tell us how we can help.', messageField); return; }
 
+      clearInvalid();
       if (errorBox) { errorBox.hidden = true; }
       if (statusText) { statusText.textContent = 'Thank you, ' + name + '. Your enquiry has been submitted. Our team will contact you on ' + phone + ' as soon as possible.'; }
       status.hidden = false;
       form.reset();
     });
 
-    form.addEventListener('input', function () {
+    form.addEventListener('input', function (e) {
+      if (e.target && e.target.removeAttribute) { e.target.removeAttribute('aria-invalid'); }
       status.hidden = true;
       if (errorBox) { errorBox.hidden = true; }
     });
@@ -510,18 +578,44 @@
 
   /* ---------- scroll reveal ---------- */
 
+  // Content is visible by default (no JS, print, full-page screenshots). Only when scripting works, an
+  // IntersectionObserver exists and motion is allowed do items start hidden; a timer and the print event
+  // reveal anything still hidden, so nothing can stay invisible.
   function setupReveal() {
     var items = all('.reveal');
     if (!items.length || !('IntersectionObserver' in window) || prefersReducedMotion) { return; }
 
-    root.classList.add('reveal-ready');
-    var observer = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    var observer = null;
+    function showAll() {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      if (observer) { observer.disconnect(); }
+    }
 
-    items.forEach(function (el) { observer.observe(el); });
+    try {
+      observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
+
+      items.forEach(function (el, i) {
+        var prev = el.previousElementSibling;
+        var n = 0;
+        while (prev && prev.classList.contains('reveal') && n < 4) { n += 1; prev = prev.previousElementSibling; }
+        if (n) {
+          el.style.transitionDelay = (n * 70) + 'ms';
+          window.setTimeout(function () { el.style.transitionDelay = ''; }, 1400);
+        }
+        observer.observe(el);
+      });
+      root.classList.add('reveal-ready');
+    } catch (e) { showAll(); return; }
+
+    // A visitor who has not scrolled after 3 seconds (or a tool that captures the whole page at once) gets everything shown.
+    var scrolled = false;
+    window.addEventListener('scroll', function () { scrolled = true; }, { passive: true, once: true });
+    window.setTimeout(function () { if (!scrolled) { showAll(); } }, 3000);
+    window.addEventListener('beforeprint', showAll);
   }
 
   /* ---------- Sign In modal with embedded login ---------- */
@@ -675,6 +769,8 @@
     safely(setupTheme);
     safely(bindDetails);
     safely(renderPlans);
+    safely(renderCompare);
+    safely(renderGauge);
     safely(renderPlanSelect);
     safely(renderAreas);
     safely(setupSpeedTest);
