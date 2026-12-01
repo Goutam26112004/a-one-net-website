@@ -387,7 +387,7 @@
   var MAP_SLOTS = [
     [96, 82, 'start'], [466, 96, 'end'], [92, 165, 'start'], [466, 172, 'end'],
     [96, 250, 'start'], [466, 300, 'end'], [128, 332, 'start'], [430, 356, 'end'],
-    [286, 70, 'middle'], [250, 322, 'middle'], [180, 120, 'start'], [380, 240, 'end']
+    [286, 70, 'middle'], [396, 214, 'end'], [180, 120, 'start'], [380, 240, 'end']
   ];
 
   function renderAreas() {
@@ -397,7 +397,7 @@
     all('[data-cov-label]').forEach(function (t) {
       var i = parseInt(t.getAttribute('data-cov-label'), 10);
       var name = areas[i];
-      t.textContent = name ? (name.length > 14 ? name.slice(0, 13) + '\u2026' : name) : '';
+      t.textContent = name ? (name.length > 20 ? name.slice(0, 19) + '\u2026' : name) : '';
     });
 
     var ul = byId('areaList');
