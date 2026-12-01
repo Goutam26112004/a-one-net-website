@@ -46,48 +46,40 @@
       </ul>
     </div>
     <div class="hero__visual reveal" aria-hidden="true">
-      <div class="hero-art"><svg class="hero-scene" viewBox="0 0 520 470" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <div class="hero-art"><div class="hero-app" aria-hidden="true">
+    <div class="hero-app__bar">
+      <span class="hero-app__id"><svg class="icon ha-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-router"></use></svg><span>Home network</span></span>
+      <span class="status-pill"><i class="dot-ok"></i>Online</span>
+    </div>
+    <div class="hero-app__scene"><svg class="hero-signal" viewBox="0 0 340 150" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
   <defs>
-    <pattern id="heroDots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="1.4" class="il-dot"/>
-    </pattern>
-    <radialGradient id="heroFade" cx="50%" cy="46%" r="58%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="62%" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="heroMask"><rect width="520" height="470" fill="url(#heroFade)"/></mask>
+    <pattern id="appDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" class="il-dot"/></pattern>
+    <radialGradient id="appFade" cx="50%" cy="66%" r="62%"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="appMask"><rect width="340" height="150" fill="url(#appFade)"/></mask>
   </defs>
-  <rect width="520" height="470" fill="url(#heroDots)" mask="url(#heroMask)"/>
-  <g mask="url(#heroMask)">
-    <path class="il-fibre-base" d="M18 452C150 452 150 300 270 300"/>
-    <path class="il-fibre" d="M18 452C150 452 150 300 270 300"/>
-    <g class="il-rings">
-      <circle cx="270" cy="286" r="46"/><circle cx="270" cy="286" r="84"/><circle cx="270" cy="286" r="122"/>
-    </g>
+  <rect width="340" height="150" fill="url(#appDots)" mask="url(#appMask)"/>
+  <g mask="url(#appMask)">
+    <path class="il-fibre-base" d="M14 140C86 140 96 112 170 112"/>
+    <path class="il-fibre" d="M14 140C86 140 96 112 170 112"/>
+    <g class="il-rings"><circle cx="170" cy="104" r="30"/><circle cx="170" cy="104" r="56"/><circle cx="170" cy="104" r="82"/></g>
   </g>
-  <g class="il-router" transform="translate(238 286)">
-    <rect class="il-fill-inset" x="0" y="8" width="64" height="30" rx="8"/>
-    <path class="il-stroke" d="M0 8h64a0 0 0 0 1 0 0v22a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="none"/>
-    <path class="il-stroke-soft" d="M14 2 20 14M50 2 44 14"/>
-    <circle class="il-node" cx="14" cy="2" r="2.4"/><circle class="il-node" cx="50" cy="2" r="2.4"/>
-    <circle class="il-led" cx="13" cy="24" r="2.2"/><circle class="il-led" cx="23" cy="24" r="2.2"/>
-    <path class="il-stroke-soft" d="M46 24h8"/>
+  <circle class="il-pin" cx="14" cy="140" r="4.5"/>
+  <g class="il-router" transform="translate(142 104)">
+    <rect class="il-fill-inset" x="0" y="8" width="56" height="26" rx="7"/>
+    <path class="il-stroke" d="M0 8h56v19a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="none"/>
+    <path class="il-stroke-soft" d="M12 2 17 13M44 2 39 13"/>
+    <circle class="il-node-acc" cx="12" cy="2" r="2.4"/><circle class="il-node-acc" cx="44" cy="2" r="2.4"/>
+    <circle class="il-led" cx="11" cy="22" r="2.1"/><circle class="il-led" cx="20" cy="22" r="2.1"/>
+    <path class="il-stroke-soft" d="M42 22h6"/>
   </g>
-</svg><div class="ui-card ui-speed">
-    <div class="ui-row"><span class="ui-eyebrow">Download</span><svg class="icon icon--duo ui-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></div>
-    <p class="ui-metric"><span class="num" data-bind="maxspeed" data-countup>0</span><span class="unit">Mbps</span></p>
-    <div class="ui-bar" aria-hidden="true"><i style="width:84%"></i></div>
-    <p class="ui-sub">Fastest A-One-Net plan</p>
-  </div>
-  <div class="ui-card ui-status">
-    <div class="ui-row"><span class="ui-eyebrow">Line status</span><span class="status-pill"><i class="dot-ok"></i>Online</span></div>
-    <div class="uptime" aria-hidden="true"><i class="ut" style="--d:0ms"></i><i class="ut" style="--d:26ms"></i><i class="ut" style="--d:52ms"></i><i class="ut" style="--d:78ms"></i><i class="ut" style="--d:104ms"></i><i class="ut" style="--d:130ms"></i><i class="ut" style="--d:156ms"></i><i class="ut" style="--d:182ms"></i><i class="ut" style="--d:208ms"></i><i class="ut" style="--d:234ms"></i><i class="ut" style="--d:260ms"></i><i class="ut is-dip" style="--d:286ms"></i><i class="ut" style="--d:312ms"></i><i class="ut" style="--d:338ms"></i><i class="ut" style="--d:364ms"></i><i class="ut" style="--d:390ms"></i><i class="ut" style="--d:416ms"></i><i class="ut" style="--d:442ms"></i><i class="ut" style="--d:468ms"></i><i class="ut" style="--d:494ms"></i><i class="ut" style="--d:520ms"></i><i class="ut" style="--d:546ms"></i><i class="ut" style="--d:572ms"></i><i class="ut is-dip" style="--d:598ms"></i><i class="ut" style="--d:624ms"></i><i class="ut" style="--d:650ms"></i><i class="ut" style="--d:676ms"></i><i class="ut" style="--d:702ms"></i><i class="ut" style="--d:728ms"></i><i class="ut" style="--d:754ms"></i></div>
-    <p class="ui-sub">30-day uptime</p>
-  </div>
-  <div class="ui-card ui-devices">
-    <span class="ui-eyebrow">Connected devices</span>
-    <ul class="dev-list"><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tv"></use></svg><span>Living room TV</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg><span>Work laptop</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mobile"></use></svg><span>Phone</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tablet"></use></svg><span>Tablet</span><i class="dot-ok" aria-hidden="true"></i></li></ul>
+</svg></div>
+    <div class="hero-app__metric">
+      <div class="ui-row"><span class="ui-eyebrow">Download speed</span><svg class="icon icon--duo ui-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></div>
+      <p class="ui-metric"><span class="num" data-bind="maxspeed" data-countup>0</span><span class="unit">Mbps</span></p>
+      <div class="ui-bar"><i style="width:84%"></i></div>
+      <p class="ui-sub">Fastest A-One-Net plan &middot; steady 30-day uptime</p>
+    </div>
+    <ul class="hero-app__devices"><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tv"></use></svg><span>TV</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg><span>Laptop</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gamepad"></use></svg><span>Console</span><i class="dot-ok" aria-hidden="true"></i></li><li><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mobile"></use></svg><span>Phone</span><i class="dot-ok" aria-hidden="true"></i></li></ul>
   </div></div>
     </div>
   </div>
@@ -101,7 +93,7 @@
   </div>
 </section>
 
-<section class="section" id="plans-highlights" aria-labelledby="plans-title">
+<section class="section section--flush-b" id="plans-highlights" aria-labelledby="plans-title">
   <div class="container">
     <div class="section-head reveal">
   <p class="eyebrow">Broadband plans</p>
@@ -113,7 +105,7 @@
   </div>
 </section>
 
-<section class="section section--alt" id="why" aria-labelledby="why-title">
+<section class="section section--alt section--why" id="why" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head reveal">
   <p class="eyebrow">Why A-One-Net</p>
@@ -129,20 +121,25 @@
     <mask id="netMask"><rect width="470" height="300" fill="url(#netFade)"/></mask>
   </defs>
   <rect width="470" height="300" fill="url(#netDots)" mask="url(#netMask)"/>
-  <g mask="url(#netMask)"><g class="il-rings"><circle cx="236" cy="150" r="54"/><circle cx="236" cy="150" r="96"/><circle cx="236" cy="150" r="138"/></g></g>
-  <line class="il-link" x1="236" y1="150" x2="113" y2="88"/><line class="il-link" x1="236" y1="150" x2="373" y2="82"/><line class="il-link" x1="236" y1="150" x2="401" y2="230"/><line class="il-link" x1="236" y1="150" x2="129" y2="236"/>
-  <rect class="il-fill-card il-stroke" x="84" y="64" width="58" height="48" rx="12"/><use href="#i-tv" x="100" y="75" width="26" height="26" class="il-glyph"/><rect class="il-fill-card il-stroke" x="344" y="58" width="58" height="48" rx="12"/><use href="#i-laptop" x="360" y="69" width="26" height="26" class="il-glyph"/><rect class="il-fill-card il-stroke" x="372" y="206" width="58" height="48" rx="12"/><use href="#i-mobile" x="388" y="217" width="26" height="26" class="il-glyph"/><rect class="il-fill-card il-stroke" x="100" y="212" width="58" height="48" rx="12"/><use href="#i-gamepad" x="116" y="223" width="26" height="26" class="il-glyph"/>
-  <rect class="il-fill-acc" x="206" y="126" width="60" height="48" rx="13"/><use href="#i-router" x="223" y="137" width="26" height="26" class="il-glyph-acc"/>
+  <g mask="url(#netMask)"><g class="il-rings"><circle cx="235" cy="150" r="52"/><circle cx="235" cy="150" r="94"/><circle cx="235" cy="150" r="136"/></g></g>
+  <line class="il-link" x1="235" y1="150" x2="99" y2="77"/><line class="il-link" x1="235" y1="150" x2="369" y2="73"/><line class="il-link" x1="235" y1="150" x2="113" y2="227"/><line class="il-link" x1="235" y1="150" x2="373" y2="227"/>
+  <g class="net-node"><rect class="il-fill-card il-stroke" x="78" y="56" width="42" height="42" rx="11"/><use href="#i-tv" x="87" y="65" width="24" height="24" class="il-glyph"/><text class="net-label" x="99" y="114" text-anchor="middle">TV</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="348" y="52" width="42" height="42" rx="11"/><use href="#i-laptop" x="357" y="61" width="24" height="24" class="il-glyph"/><text class="net-label" x="369" y="110" text-anchor="middle">Laptop</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="92" y="206" width="42" height="42" rx="11"/><use href="#i-gamepad" x="101" y="215" width="24" height="24" class="il-glyph"/><text class="net-label" x="113" y="264" text-anchor="middle">Console</text></g><g class="net-node"><rect class="il-fill-card il-stroke" x="352" y="206" width="42" height="42" rx="11"/><use href="#i-mobile" x="361" y="215" width="24" height="24" class="il-glyph"/><text class="net-label" x="373" y="264" text-anchor="middle">Phone</text></g>
+  <rect class="il-fill-acc net-router" x="207" y="124" width="56" height="52" rx="14"/><use href="#i-router" x="219" y="136" width="28" height="28" class="il-glyph-acc"/>
+  <text class="net-label net-label--acc" x="235" y="192" text-anchor="middle">Router</text>
 </svg></div>
         <div class="bento__text"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg></span><h3>A connected home, handled</h3><p>One network that reaches every room and every device, monitored and maintained so it simply stays on.</p></div>
       </li>
       <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-infinity"></use></svg></span><h3>Truly unlimited data</h3><p>No caps and no throttling. Use as much as your household needs.</p>
-        <div class="bento__viz"><svg class="viz viz-meter" viewBox="0 0 260 96" aria-hidden="true" focusable="false">
-  <path class="il-track" d="M18 78a60 60 0 0 1 120 0"/>
-  <path class="il-arc" d="M18 78a60 60 0 0 1 120 0" pathLength="100"/>
-  <g class="il-inf" transform="translate(186 50)">
-    <path class="il-stroke-acc" d="M0 0c-7-9-13-14-20-14a14 14 0 0 0 0 28c7 0 13-5 20-14zm0 0c7 9 13 14 20 14a14 14 0 0 0 0-28c-7 0-13 5-20 14z"/>
+        <div class="bento__viz"><svg class="viz viz-usage" viewBox="0 0 260 96" aria-hidden="true" focusable="false">
+  <text class="vu-cap" x="150" y="26" text-anchor="middle">Typical cap</text>
+  <line class="vu-capline" x1="150" y1="34" x2="150" y2="78"/>
+  <rect class="vu-track" x="14" y="52" width="232" height="18" rx="9"/>
+  <rect class="vu-fill" x="14" y="52" width="232" height="18" rx="9" pathLength="100"/>
+  <g class="vu-inf" transform="translate(222 61)">
+    <path d="M0 0c-4.5-5.8-8.3-9-12.4-9a9 9 0 0 0 0 18c4.1 0 7.9-3.2 12.4-9zm0 0c4.5 5.8 8.3 9 12.4 9a9 9 0 0 0 0-18c-4.1 0-7.9 3.2-12.4 9z"/>
   </g>
+  <text class="vu-label" x="14" y="90">0</text>
+  <text class="vu-label vu-label--end" x="246" y="90" text-anchor="end">No limit</text>
 </svg></div></li>
       <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gamepad"></use></svg></span><h3>Low latency</h3><p>A responsive line for calls, classes and gaming.</p>
         <div class="bento__viz"><svg class="viz viz-ping" viewBox="0 0 260 84" aria-hidden="true" focusable="false">
@@ -159,13 +156,9 @@
     <div class="bubble bubble--in"><span class="bubble-av"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg></span><p>My connection dropped this evening.</p></div>
     <div class="bubble bubble--out"><p>On it. We see your line now and it's back up.</p></div>
   </div></div></li>
-      <li class="bento__tile reveal"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg></span><h3>Clear pricing</h3><p>Plain rupee pricing with the details shown up front.</p>
-        <div class="bento__viz"><div class="receipt" aria-hidden="true">
-    <div class="receipt__row receipt__row--head"><span class="rc-name" data-bind="minplanname">Plan</span><span class="rc-price" data-bind="minprice">&ndash;</span></div>
-    <div class="receipt__row"><span>Data</span><span data-bind="minplandata">&ndash;</span></div>
-    <div class="receipt__row"><span>Validity</span><span data-bind="minplanvalidity">&ndash;</span></div>
-    <div class="receipt__row receipt__row--total"><span>Billed</span><span><b data-bind="minprice">&ndash;</b> <small>per cycle</small></span></div>
-  </div></div></li>
+      <li class="bento__tile bento__tile--wide reveal">
+        <div class="bento__wide-copy"><span class="tile"><svg class="icon icon--duo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg></span><h3>Clear pricing</h3><p>Plain rupee pricing with every detail shown up front, so there are no surprises on your bill.</p></div>
+        <div class="bento__wide-viz"><div class="receipt-row" aria-hidden="true"><div class="rcr__cell rcr-name"><small>Plan</small><b data-bind="minplanname">&ndash;</b></div><div class="rcr__cell"><small>Data</small><b data-bind="minplandata">&ndash;</b></div><div class="rcr__cell"><small>Validity</small><b data-bind="minplanvalidity">&ndash;</b></div><div class="rcr__cell rcr-price"><small>Per cycle</small><b data-bind="minprice">&ndash;</b></div></div></div></li>
     </ul>
   </div>
 </section>
@@ -182,12 +175,13 @@
       </div>
       <div class="split__art"><div class="gauge-card" aria-hidden="true">
       <div class="gauge-card__head"><span class="ui-eyebrow">Top plan speed</span><svg class="icon gauge-head-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></div>
-      <svg class="gauge" viewBox="0 0 320 200" aria-hidden="true" focusable="false" style="--f:0.83">
-  <path class="g-track" d="M42 170 A118 118 0 0 1 278 170" pathLength="100"/>
-  <path class="g-arc" d="M42 170 A118 118 0 0 1 278 170" pathLength="100"/>
-  <path class="g-tick" d="M52.0 170.0 42.0 170.0"/><text class="g-tk-label" data-tick="0" x="26.0" y="174.0">0</text><path class="g-tick" d="M83.6 93.6 76.6 86.6"/><text class="g-tk-label" data-tick="0.25" x="65.2" y="79.2">0</text><path class="g-tick" d="M160.0 62.0 160.0 52.0"/><text class="g-tk-label" data-tick="0.5" x="160.0" y="40.0">0</text><path class="g-tick" d="M236.4 93.6 243.4 86.6"/><text class="g-tk-label" data-tick="0.75" x="254.8" y="79.2">0</text><path class="g-tick" d="M268.0 170.0 278.0 170.0"/><text class="g-tk-label" data-tick="1" x="294.0" y="174.0">0</text>
-  <g class="g-needle"><line x1="160" y1="170" x2="160" y2="72"/></g>
-  <circle class="g-hub" cx="160" cy="170" r="7"/><circle class="g-hub-dot" cx="160" cy="170" r="3"/>
+      <svg class="gauge" viewBox="0 0 320 196" aria-hidden="true" focusable="false" style="--f:0.83">
+  <path class="g-track" d="M44 168 A116 116 0 0 1 276 168" pathLength="100"/>
+  <path class="g-arc" d="M44 168 A116 116 0 0 1 276 168" pathLength="100"/>
+  <path class="g-tick" d="M57.0 168.0 44.0 168.0"/><text class="g-tk-label" data-tick="0" x="24.0" y="172.0" text-anchor="end">0</text><path class="g-tick" d="M87.2 95.2 78.0 86.0"/><text class="g-tk-label" data-tick="0.25" x="63.8" y="75.8" text-anchor="end">0</text><path class="g-tick" d="M160.0 65.0 160.0 52.0"/><text class="g-tk-label" data-tick="0.5" x="160.0" y="26.0" text-anchor="middle">0</text><path class="g-tick" d="M232.8 95.2 242.0 86.0"/><text class="g-tk-label" data-tick="0.75" x="256.2" y="75.8" text-anchor="start">0</text><path class="g-tick" d="M263.0 168.0 276.0 168.0"/><text class="g-tk-label" data-tick="1" x="296.0" y="172.0" text-anchor="start">0</text>
+  <g class="g-needle"><polygon class="g-needle-body" points="160,72 165,162 160,180 155,162"/></g>
+  <circle class="g-hub-ring" cx="160" cy="168" r="12"/>
+  <circle class="g-hub" cx="160" cy="168" r="8"/><circle class="g-hub-dot" cx="160" cy="168" r="3.2"/>
 </svg>
       <p class="gauge-readout"><span class="num" data-bind="maxspeed" data-countup>0</span><span class="unit">Mbps</span></p>
       <p class="gauge-sub">Needle and scale reflect your fastest A-One-Net plan.</p>

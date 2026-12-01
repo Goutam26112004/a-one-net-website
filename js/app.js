@@ -211,6 +211,10 @@
       } else if (kind === 'hours') {
         setHolder(el, !!hours);
         if (hours) { el.textContent = hours; }
+      } else if (kind === 'city') {
+        // Shortest useful location line for the compact contact hero card (decorative).
+        setHolder(el, address.length > 0);
+        if (address.length) { el.textContent = address[address.length - 1]; }
       } else if (kind === 'address') {
         setHolder(el, address.length > 0);
         if (!address.length) { return; }
@@ -274,6 +278,18 @@
         shown = picked.map(function (i) { return plans[i]; });
       }
       grid.innerHTML = shown.map(function (p) { return planCard(p, maxSpeed); }).join('');
+
+      // Deterministic column count for the full plans grid so 4, 5 or 6 plans each
+      // form complete rows (no orphan) and the cards stay wide enough to avoid awkward wraps.
+      if (grid.classList.contains('plan-grid--all')) {
+        var n = shown.length, cols = n;
+        if (n >= 9) { cols = 5; }
+        else if (n === 6) { cols = 3; }
+        else if (n === 7 || n === 8) { cols = 4; }
+        grid.style.setProperty('--plan-cols', cols);
+        // Tablet: 2 columns up to 4 plans, 3 columns for 5+ — keeps every row complete.
+        grid.style.setProperty('--plan-cols-t', n <= 4 ? 2 : 3);
+      }
     });
   }
 
@@ -366,14 +382,23 @@
 
   // Pins sit on fixed, hand-spaced positions on the map (x, y in map units) so labels never collide.
   // The third value says which side of the pin its label goes on. The first 12 areas are pinned.
+  // Positions are kept well inside the land rect (x 36-524, y 30-390) so every pin and its
+  // ring/halo stay fully within the map frame with margin at all widths, including mobile.
   var MAP_SLOTS = [
-    [140, 170, 'start'], [200, 350, 'start'], [130, 240, 'start'], [180, 118, 'start'],
-    [520, 185, 'end'], [520, 262, 'end'], [470, 322, 'end'], [420, 372, 'end'],
-    [370, 148, 'middle'], [250, 205, 'start'], [470, 108, 'end'], [200, 305, 'start']
+    [96, 82, 'start'], [466, 96, 'end'], [92, 165, 'start'], [466, 172, 'end'],
+    [96, 250, 'start'], [466, 300, 'end'], [128, 332, 'start'], [430, 356, 'end'],
+    [286, 70, 'middle'], [250, 322, 'middle'], [180, 120, 'start'], [380, 240, 'end']
   ];
 
   function renderAreas() {
     var areas = getAreas();
+
+    // Coverage hero: label the two "covered home" cards with the first service areas.
+    all('[data-cov-label]').forEach(function (t) {
+      var i = parseInt(t.getAttribute('data-cov-label'), 10);
+      var name = areas[i];
+      t.textContent = name ? (name.length > 14 ? name.slice(0, 13) + '\u2026' : name) : '';
+    });
 
     var ul = byId('areaList');
     if (ul) {

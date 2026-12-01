@@ -108,23 +108,30 @@ plus a soft accent-tinted fill, shown inside rounded accent-tinted tiles.
 
 All illustrations are inline SVG that use only the theme colours, so they
 switch with the theme:
-  - Home hero: a line-art scene (a fibre line feeding a router with signal
-    rings over a faint dot grid) with product-style cards floating over it - a
-    download-speed card (its number is the fastest plan), a line-status card
-    with a row of uptime bars, and a connected-devices list. On small screens
-    this simplifies to one or two cards.
+  - Home hero: one connection-dashboard panel. A header strip (a router glyph,
+    "Home network" and an online status pill) sits above a line-art scene (a
+    fibre line feeding a router with signal rings over a faint dot grid), then
+    the download-speed readout (its number is the fastest plan) with a progress
+    bar, and a two-by-two connected-devices grid (TV, Laptop, Console, Phone).
+    The single panel scales down cleanly on small screens.
   - Home "Why A-One-Net": a bento grid where every tile has its own small
-    drawing (a connected-home network diagram, an unlimited-data meter, a
-    latency chart, a book/install/online timeline, a row of uptime bars, a chat
-    snippet and a pricing receipt built from the cheapest plan).
+    drawing (a connected-home network diagram with labelled device nodes and
+    the router as the focal point, an unlimited-data usage meter that runs past
+    a "typical cap" line, a latency chart, a book/install/online timeline, a row
+    of uptime bars, and a chat snippet). The full-width "Clear pricing" tile
+    lays a horizontal receipt, built from the cheapest plan, beside its text so
+    every row of the grid is complete.
   - Home speed test: an instrument-style half-circle gauge whose readout sits
     below the dial (it never overlaps the needle); the scale and needle come
     from the fastest plan.
   - Plans header: speed-tier bars built from the plans, with the popular plan
     highlighted.
-  - Coverage: a tower-and-range-rings motif in the header and, below, a clean
-    coverage map (numbered pins, thin range rings, a dot-grid region, a legend,
-    a north arrow and a scale note) with a searchable area list.
+  - Coverage: in the header, a tower with range rings linked to two "covered
+    home" cards whose labels are the first service areas from the settings;
+    below, a clean coverage map (numbered pins kept inside the frame at every
+    width, thin range rings, a dot-grid region, a legend, a north arrow and a
+    scale note) beside a searchable area list that shows every area with no
+    inner scroll (two columns on desktop, one on phones).
   - Support header: a help-desk motif (chat bubbles and a resolved-ticket
     card). Contact header: a phone / email / visit route motif.
 The drawings are illustrative only; the gauge and bars reflect the configured
